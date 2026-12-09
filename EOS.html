@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hệ Thống Ôn Thi Cuối Kỳ (EOS)</title>
+
+  <!-- KaTeX CSS & JS (Auto-Render) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <!-- Marked.js for Markdown Parsing -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.16);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.16);
+      --shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    /* Header & Toolbar */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .theme-quick-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .swatch-pill {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.15s, border-color 0.15s;
+      flex-shrink: 0;
+    }
+
+    .swatch-pill:hover {
+      transform: scale(1.12);
+    }
+
+    .swatch-pill.active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-soft);
+    }
+
+    .rgb-picker-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding-left: 4px;
+      border-left: 1px solid var(--border);
+    }
+
+    .rgb-picker-wrap label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    input[type="color"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: transparent;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+    input[type="color"]::-webkit-color-swatch { border: none; border-radius: 50%; }
+
+    button {
+      font-family: inherit;
+      font-size: 0.85rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 7px 12px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      border-color: var(--primary);
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    button.primary:hover {
+      background: var(--primary-hover);
+    }
+
+    button.success {
+      background: var(--success);
+      color: #ffffff;
+      border-color: var(--success);
+    }
+
+    /* Subject Bar */
+    .subject-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .subject-tab {
+      padding: 6px 14px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 600;
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+
+    .subject-tab.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* 2-Column Academic Layout — Expanded Full-Width Reading Area */
+    .layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      width: 100%;
+      max-width: 1840px;
+      margin: 0 auto;
+      min-height: calc(100vh - 108px);
+    }
+
+    aside {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .progress-box {
+      background: var(--surface-alt);
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--success);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .sidebar-section-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .week-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .week-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      text-align: left;
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .week-item:hover {
+      background: var(--surface-alt);
+    }
+
+    .week-title {
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+      word-break: break-word;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.4;
+      font-size: 0.87rem;
+    }
+
+    .week-item.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      font-weight: 600;
+    }
+
+    .status-tag {
+      flex-shrink: 0;
+      white-space: nowrap;
+      font-size: 0.72rem;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-weight: 600;
+      margin-top: 1px;
+    }
+
+    .status-tag.done {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .status-tag.pending {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+    }
+
+    /* Main Content Area */
+    main {
+      padding: 20px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px 28px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .dropzone {
+      border: 2px dashed var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      text-align: center;
+      background: var(--surface-alt);
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .lecture-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .lecture-header > div:first-child {
+      min-width: 0;
+      flex: 1 1 260px;
+    }
+
+    #lectureTitle, #lectureFileName {
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
+
+    .sub-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .sub-tab {
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 7px 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-radius: 7px;
+    }
+
+    .sub-tab.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .dedup-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+      font-size: 0.78rem;
+      color: var(--success);
+      background: var(--success-soft);
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-weight: 600;
+    }
+
+    /* Academic Markdown & Spacious Formula Table Styling */
+    .markdown-body {
+      min-width: 0;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+      font-size: 1rem;
+      line-height: 1.72;
+    }
+
+    .markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4 {
+      margin-top: 1.35em;
+      margin-bottom: 0.6em;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .markdown-body h2 {
+      font-size: 1.24rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 7px;
+    }
+
+    .markdown-body h3 {
+      font-size: 1.08rem;
+      color: var(--primary);
+    }
+
+    .markdown-body p {
+      margin-bottom: 0.9em;
+    }
+
+    .markdown-body ul, .markdown-body ol {
+      padding-left: 24px;
+      margin-bottom: 0.95em;
+    }
+
+    .markdown-body li {
+      margin-bottom: 6px;
+    }
+
+    .markdown-body blockquote {
+      border-left: 3px solid var(--primary);
+      background: var(--surface-alt);
+      padding: 12px 16px;
+      margin: 14px 0;
+      border-radius: 0 8px 8px 0;
+      color: var(--text-muted);
+    }
+
+    .markdown-body code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--surface-alt);
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .markdown-body pre {
+      background: var(--surface-alt);
+      padding: 14px;
+      border-radius: 8px;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      margin: 12px 0;
+    }
+
+    .markdown-body pre code {
+      background: transparent;
+      border: none;
+      padding: 0;
+    }
+
+    /* Spacious Formula & Reference Tables */
+    .table-scroll-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 18px 0;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .markdown-body table {
+      width: 100%;
+      min-width: 780px;
+      border-collapse: collapse;
+      margin: 0;
+      font-size: 0.98rem;
+      table-layout: auto;
+    }
+
+    .markdown-body th, .markdown-body td {
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      padding: 15px 20px;
+      text-align: left;
+      vertical-align: middle;
+      line-height: 1.78;
+    }
+
+    .markdown-body th:last-child, .markdown-body td:last-child {
+      border-right: none;
+    }
+
+    .markdown-body tr:last-child td {
+      border-bottom: none;
+    }
+
+    .markdown-body th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      font-size: 0.96rem;
+      letter-spacing: 0.01em;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .markdown-body td:first-child {
+      font-weight: 600;
+      min-width: 200px;
+      color: var(--text);
+    }
+
+    .markdown-body td:nth-child(2) {
+      min-width: 300px;
+    }
+
+    .markdown-body tr:nth-child(even) td {
+      background: rgba(148, 163, 184, 0.045);
+    }
+
+    .markdown-body tr:hover td {
+      background: var(--primary-soft);
+      transition: background 0.15s ease;
+    }
+
+    /* Larger, crisp KaTeX rendering especially inside formula tables */
+    .markdown-body .katex {
+      font-size: 1.08em;
+    }
+
+    .markdown-body td .katex,
+    .markdown-body th .katex {
+      font-size: 1.15em;
+    }
+
+    .markdown-body .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      max-width: 100%;
+      padding: 8px 4px;
+      margin: 0.8em 0;
+      font-size: 1.12em;
+    }
+
+    .question-box {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 18px;
+      margin-bottom: 14px;
+      background: var(--surface-alt);
+    }
+
+    .question-solution {
+      margin-top: 12px;
+      border-top: 1px dashed var(--border);
+      background: var(--surface);
+      padding: 14px 16px;
+      border-radius: 7px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .step-list {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .alert-info {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      aside {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 16px;
+      }
+      .week-list {
+        max-height: 260px;
+        overflow-y: auto;
+        padding-right: 4px;
+      }
+      main { padding: 14px; }
+      header, .subject-bar { padding: 10px 14px; }
+      .dedup-banner { margin-left: 0; }
+    }
+
+    @media (max-width: 560px) {
+      .card { padding: 16px; }
+      .modal { padding: 18px; }
+      .markdown-body th, .markdown-body td { padding: 10px 12px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>Hệ Thống Ôn Thi Cuối Kỳ (EOS)</h1>
+    <span class="badge">Academic Portal</span>
+  </div>
+  <div class="toolbar">
+    <div class="theme-quick-bar" title="Chọn bảng màu hoặc màu RGB tự do">
+      <button class="swatch-pill" data-preset="light" style="background:#f8fafc;" title="Bảng màu Sáng" onclick="applyThemePreset('light')"></button>
+      <button class="swatch-pill" data-preset="dark" style="background:#0b1120;" title="Bảng màu Tối" onclick="applyThemePreset('dark')"></button>
+      <button class="swatch-pill" data-preset="sepia" style="background:#f7f1e1;" title="Bảng màu Giấy vàng" onclick="applyThemePreset('sepia')"></button>
+      <button class="swatch-pill" data-preset="moss" style="background:#16221b;" title="Bảng màu Xanh rêu" onclick="applyThemePreset('moss')"></button>
+      <div class="rgb-picker-wrap">
+        <label for="rgbBgPicker" title="Tùy chỉnh màu nền RGB">RGB</label>
+        <input type="color" id="rgbBgPicker" value="#f8fafc" title="Chọn màu nền tự do" oninput="onRgbColorChange(this.value)" />
+      </div>
+    </div>
+    <button onclick="openModal('guideModal')">Hướng dẫn</button>
+    <button onclick="exportData()">Xuất dữ liệu (.json)</button>
+    <button onclick="document.getElementById('importJsonInput').click()">Nhập dữ liệu (.json)</button>
+    <input type="file" id="importJsonInput" accept=".json" style="display:none" onchange="importData(event)" />
+  </div>
+</header>
+
+<div class="subject-bar" id="subjectBar"></div>
+
+<div class="layout">
+  <aside>
+    <div class="progress-box">
+      <div class="progress-header">
+        <span>Tiến độ hoàn thành</span>
+        <span id="progressText">0 / 0 tuần</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="sidebar-section-title">Danh sách tuần học</div>
+      <div class="week-list" id="weekList"></div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="card">
+      <div class="dropzone" id="dropzone" onclick="document.getElementById('ipynbInput').click()">
+        <strong>Tải lên file bài giảng (.ipynb hoặc .json) cho môn hiện tại</strong>
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">
+          Kéo thả nhiều file cùng lúc (ví dụ: W1_CauHoiVaDuLieu.json, week_02.ipynb...) hoặc nhấn để chọn file.
+        </p>
+        <input type="file" id="ipynbInput" accept=".ipynb,.json" multiple style="display:none" onchange="handleFiles(this.files)" />
+      </div>
+      <div id="importStatus" style="margin-top: 10px; font-size: 0.85rem; font-weight: 500; color: var(--primary);"></div>
+    </div>
+
+    <div class="card" id="lectureCard" style="display:none;">
+      <div class="lecture-header">
+        <div>
+          <h2 id="lectureTitle" style="font-size: 1.28rem;">Tuần 1</h2>
+          <span id="lectureFileName" style="font-size: 0.82rem; color: var(--text-muted);"></span>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button id="notedBtn" onclick="toggleNoted()">Đánh dấu Noted! (Đã xong)</button>
+          <button style="color: var(--danger);" onclick="deleteCurrentWeek()">Xóa tuần này</button>
+        </div>
+      </div>
+
+      <div class="sub-tabs">
+        <button class="sub-tab active" data-tab="summary" onclick="switchSubTab('summary')">Tóm tắt &amp; Công thức EOS</button>
+        <button class="sub-tab" data-tab="questions" onclick="switchSubTab('questions')">Câu hỏi trong file gốc (<span id="qCount">0</span>)</button>
+        <button class="sub-tab" data-tab="raw" onclick="switchSubTab('raw')">Nội dung bài giảng gốc</button>
+        <span id="dedupBadge" class="dedup-banner" style="display:none;" title="Hệ thống đã gộp các bảng công thức & bảng tra cứu thành 1 bảng duy nhất">
+          ✓ Đã gộp thành 1 bảng công thức duy nhất
+        </span>
+      </div>
+
+      <div id="tab-summary" class="markdown-body"></div>
+
+      <div id="tab-questions" style="display:none;">
+        <div style="margin-bottom: 14px;">
+          <span style="font-size: 0.875rem; color: var(--text-muted);">
+            Các câu hỏi và bài tập được trích xuất nguyên văn từ tài liệu của tuần này.
+          </span>
+        </div>
+        <div id="questionsContainer"></div>
+      </div>
+
+      <div id="tab-raw" class="markdown-body" style="display:none;"></div>
+    </div>
+  </main>
+</div>
+
+<!-- Guide Modal -->
+<div class="modal-backdrop" id="guideModal" onclick="if(event.target===this) closeModal('guideModal')">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Hướng dẫn sử dụng hệ thống ôn thi EOS</h3>
+      <button onclick="closeModal('guideModal')">Đóng</button>
+    </div>
+    <div class="alert-info">
+      Dữ liệu mặc định được tự động nạp từ hệ thống. Mọi tiến độ học tập cá nhân được lưu trực tiếp trên trình duyệt và có thể sao lưu bất cứ lúc nào.
+    </div>
+    <ol class="step-list">
+      <li><strong>Chọn môn học &amp; Tuần học:</strong> Chọn môn học ở thanh trên cùng và chuyển nhanh giữa các tuần học ở thanh điều hướng bên trái.</li>
+      <li><strong>Ôn tập công thức &amp; Đề gốc:</strong> Chuyển đổi giữa 3 tab <em>Tóm tắt &amp; Công thức EOS</em>, <em>Câu hỏi trong file gốc</em> và <em>Nội dung bài giảng gốc</em>. Hệ thống tự động gộp bảng công thức và bảng tra cứu thành một bảng duy nhất, lọc bỏ dòng trùng lặp và mở rộng khung hiển thị.</li>
+      <li><strong>Bổ sung tài liệu mới:</strong> Kéo thả trực tiếp các file <code>.ipynb</code> hoặc <code>.json</code> vào khung tải lên để cập nhật thêm tuần học mới.</li>
+      <li><strong>Sao lưu &amp; Khôi phục cá nhân:</strong> Dùng nút <em>Xuất dữ liệu (.json)</em> để tải về bản sao tiến độ của bạn và <em>Nhập dữ liệu (.json)</em> để khôi phục trên thiết bị khác.</li>
+    </ol>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = 'eos_study_hub_v4';
+  const THEME_STORAGE = 'eos_theme_mode';
+  const CUSTOM_THEME_STORAGE = 'eos_custom_theme_v1';
+
+  const THEME_PRESETS = {
+    light: {
+      mode: 'light',
+      bg: '#f8fafc',
+      text: '#0f172a',
+      surface: '#ffffff',
+      surfaceAlt: '#f1f5f9',
+      textMuted: '#475569',
+      border: '#e2e8f0',
+      primary: '#1d4ed8',
+      primaryHover: '#1e40af',
+      primarySoft: '#eff6ff'
+    },
+    dark: {
+      mode: 'dark',
+      bg: '#0b1120',
+      text: '#f1f5f9',
+      surface: '#111827',
+      surfaceAlt: '#1e293b',
+      textMuted: '#94a3b8',
+      border: '#334155',
+      primary: '#3b82f6',
+      primaryHover: '#60a5fa',
+      primarySoft: 'rgba(59, 130, 246, 0.16)'
+    },
+    sepia: {
+      mode: 'light',
+      bg: '#f7f1e1',
+      text: '#3b2f1e',
+      surface: '#fdf8ec',
+      surfaceAlt: '#efe6d0',
+      textMuted: '#6e5c45',
+      border: '#dfd2b5',
+      primary: '#9a5b13',
+      primaryHover: '#7c470c',
+      primarySoft: '#f3e5cc'
+    },
+    moss: {
+      mode: 'dark',
+      bg: '#16221b',
+      text: '#e5efe8',
+      surface: '#1d2d24',
+      surfaceAlt: '#263b2f',
+      textMuted: '#9eb8a8',
+      border: '#355141',
+      primary: '#4ade80',
+      primaryHover: '#22c55e',
+      primarySoft: 'rgba(74, 222, 128, 0.16)'
+    }
+  };
+
+  let state = {
+    subjects: [
+      { id: 'probstats', name: 'Xác suất & Thống kê', weeks: [] },
+      { id: 'signals', name: 'Tín hiệu & Hệ thống', weeks: [] }
+    ],
+    activeSubjectId: 'probstats',
+    activeWeekIndex: 0
+  };
+
+  let currentSubTab = 'summary';
+
+  if (window.marked) {
+    marked.setOptions({
+      gfm: true,
+      breaks: false
+    });
+  }
+
+  /* =========================================================
+     1. THEME & RGB COLOR ENGINE
+     ========================================================= */
+  function hexToRgb(hex) {
+    const clean = String(hex || '').replace('#', '');
+    if (!/^[0-9a-fA-F]{6}$/.test(clean)) return { r: 248, g: 250, b: 252 };
+    return {
+      r: parseInt(clean.slice(0, 2), 16),
+      g: parseInt(clean.slice(2, 4), 16),
+      b: parseInt(clean.slice(4, 6), 16)
+    };
+  }
+
+  function rgbToHex(r, g, b) {
+    const clamp = v => Math.max(0, Math.min(255, Math.round(v)));
+    return '#' + [clamp(r), clamp(g), clamp(b)].map(v => v.toString(16).padStart(2, '0')).join('');
+  }
+
+  function mixColor(hexA, hexB, weightB) {
+    const a = hexToRgb(hexA);
+    const b = hexToRgb(hexB);
+    return rgbToHex(
+      a.r * (1 - weightB) + b.r * weightB,
+      a.g * (1 - weightB) + b.g * weightB,
+      a.b * (1 - weightB) + b.b * weightB
+    );
+  }
+
+  function isColorDark(hex) {
+    const { r, g, b } = hexToRgb(hex);
+    const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+    return luminance < 0.5;
+  }
+
+  function applyCssVars(vars) {
+    const root = document.documentElement.style;
+    root.setProperty('--bg', vars.bg);
+    root.setProperty('--text', vars.text);
+    root.setProperty('--surface', vars.surface);
+    root.setProperty('--surface-alt', vars.surfaceAlt);
+    root.setProperty('--text-muted', vars.textMuted);
+    root.setProperty('--border', vars.border);
+    root.setProperty('--primary', vars.primary);
+    root.setProperty('--primary-hover', vars.primaryHover);
+    root.setProperty('--primary-soft', vars.primarySoft);
+  }
+
+  function clearCssVars() {
+    const root = document.documentElement.style;
+    ['--bg', '--text', '--surface', '--surface-alt', '--text-muted', '--border', '--primary', '--primary-hover', '--primary-soft']
+      .forEach(prop => root.removeProperty(prop));
+  }
+
+  function syncThemeToolbarUI(bgHex, activePreset) {
+    const picker = document.getElementById('rgbBgPicker');
+    if (picker) picker.value = bgHex;
+
+    document.querySelectorAll('.swatch-pill').forEach(btn => {
+      btn.classList.toggle('active', Boolean(activePreset && btn.dataset.preset === activePreset));
+    });
+  }
+
+  function applyThemePreset(presetName) {
+    const p = THEME_PRESETS[presetName] || THEME_PRESETS.light;
+    document.documentElement.setAttribute('data-theme', p.mode);
+    localStorage.setItem(THEME_STORAGE, p.mode);
+
+    if (presetName === 'light' || presetName === 'dark') {
+      clearCssVars();
+    } else {
+      applyCssVars(p);
+    }
+
+    localStorage.setItem(CUSTOM_THEME_STORAGE, JSON.stringify({ bg: p.bg, preset: presetName }));
+    syncThemeToolbarUI(p.bg, presetName);
+  }
+
+  function onRgbColorChange(bgHex) {
+    const dark = isColorDark(bgHex);
+    const mode = dark ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', mode);
+    localStorage.setItem(THEME_STORAGE, mode);
+
+    const text = dark ? '#f1f5f9' : '#0f172a';
+    const surface = dark ? mixColor(bgHex, '#ffffff', 0.06) : mixColor(bgHex, '#ffffff', 0.72);
+    const surfaceAlt = dark ? mixColor(bgHex, '#ffffff', 0.12) : mixColor(bgHex, '#000000', 0.05);
+    const border = dark ? mixColor(bgHex, '#ffffff', 0.22) : mixColor(bgHex, '#000000', 0.14);
+    const textMuted = mixColor(text, bgHex, 0.35);
+    const primary = dark ? '#60a5fa' : '#1d4ed8';
+    const primaryHover = dark ? '#93c5fd' : '#1e40af';
+    const primarySoft = dark ? 'rgba(96, 165, 250, 0.18)' : 'rgba(29, 78, 216, 0.1)';
+
+    applyCssVars({ bg: bgHex, text, surface, surfaceAlt, textMuted, border, primary, primaryHover, primarySoft });
+    localStorage.setItem(CUSTOM_THEME_STORAGE, JSON.stringify({ bg: bgHex, preset: null }));
+    syncThemeToolbarUI(bgHex, null);
+  }
+
+  function restoreSavedTheme() {
+    const savedCustom = localStorage.getItem(CUSTOM_THEME_STORAGE);
+    if (savedCustom) {
+      try {
+        const parsed = JSON.parse(savedCustom);
+        if (parsed && parsed.preset && THEME_PRESETS[parsed.preset]) {
+          applyThemePreset(parsed.preset);
+          return;
+        }
+        if (parsed && parsed.bg) {
+          onRgbColorChange(parsed.bg);
+          return;
+        }
+      } catch (e) { /* ignore */ }
+    }
+    const fallbackMode = localStorage.getItem(THEME_STORAGE) || 'light';
+    applyThemePreset(fallbackMode === 'dark' ? 'dark' : 'light');
+  }
+
+  /* =========================================================
+     2. AUTO PRE-LOAD FROM ./data.json & STATE INITIALIZATION
+     ========================================================= */
+  async function init() {
+    restoreSavedTheme();
+    setupDragAndDrop();
+
+    const savedState = localStorage.getItem(STORAGE_KEY);
+    if (savedState) {
+      try {
+        const parsed = JSON.parse(savedState);
+        if (parsed && Array.isArray(parsed.subjects)) {
+          state = parsed;
+          renderAll();
+          return;
+        }
+      } catch (e) {
+        console.warn('Lỗi đọc dữ liệu localStorage:', e);
+      }
+    }
+
+    const statusEl = document.getElementById('importStatus');
+    try {
+      statusEl.textContent = 'Đang tải dữ liệu học phần mặc định từ hệ thống...';
+      const response = await fetch('./data.json', { cache: 'no-cache' });
+      if (response.ok) {
+        const remoteData = await response.json();
+        if (remoteData && Array.isArray(remoteData.subjects)) {
+          state = remoteData;
+          saveState();
+          statusEl.textContent = 'Đã nạp sẵn dữ liệu ôn tập từ hệ thống.';
+          setTimeout(() => { if (statusEl.textContent.includes('nạp sẵn')) statusEl.textContent = ''; }, 3500);
+        } else {
+          statusEl.textContent = '';
+        }
+      } else {
+        statusEl.textContent = '';
+      }
+    } catch (err) {
+      statusEl.textContent = '';
+    }
+
+    renderAll();
+  }
+
+  function saveState() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }
+
+  function openModal(id) { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+  function getActiveSubject() {
+    return state.subjects.find(s => s.id === state.activeSubjectId) || state.subjects[0];
+  }
+
+  /* =========================================================
+     3. SINGLE-TABLE MERGE & DEDUPLICATION ENGINE
+     ========================================================= */
+  function normalizeCellForComparison(str) {
+    return String(str || '')
+      .replace(/<br\s*\/?>/gi, ' ')
+      .replace(/[*_`~]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .toLowerCase();
+  }
+
+  function splitMarkdownRowCells(rawLine) {
+    const trimmed = rawLine.trim().replace(/^\|/, '').replace(/\|$/, '');
+    const cells = [];
+    let current = '';
+    let inMath = false;
+
+    for (let i = 0; i < trimmed.length; i++) {
+      const ch = trimmed[i];
+      if (ch === '$' && (i === 0 || trimmed[i - 1] !== '\\')) {
+        inMath = !inMath;
+        current += ch;
+      } else if (ch === '|' && !inMath) {
+        cells.push(current.trim());
+        current = '';
+      } else {
+        current += ch;
+      }
+    }
+    cells.push(current.trim());
+    return cells;
+  }
+
+  function parseFullMarkdownTable(tableBlock) {
+    const lines = tableBlock
+      .trim()
+      .split('\n')
+      .map(l => l.trim())
+      .filter(Boolean);
+    if (lines.length < 3) return null;
+
+    const headers = splitMarkdownRowCells(lines[0]);
+    const alignments = splitMarkdownRowCells(lines[1]);
+    const rows = [];
+
+    for (let i = 2; i < lines.length; i++) {
+      const rawCells = splitMarkdownRowCells(lines[i]);
+      if (!rawCells.some(c => c.length > 0)) continue;
+      // Pad or trim to match header column count
+      while (rawCells.length < headers.length) rawCells.push('');
+      rows.push({
+        raw: rawCells.slice(0, headers.length),
+        norm: rawCells.slice(0, headers.length).map(normalizeCellForComparison)
+      });
+    }
+    return { headers, alignments, rows };
+  }
+
+  function isRowDuplicateInList(candidateRow, existingRows) {
+    const candSig = candidateRow.norm.join(' | ');
+    const candNonEmpty = candidateRow.norm.filter(c => c.length >= 2);
+    if (!candNonEmpty.length) return true;
+
+    for (const existing of existingRows) {
+      if (existing.norm.join(' | ') === candSig) return true;
+
+      // Check if first column (formula/concept name) and formula cell match
+      if (candNonEmpty.length >= 2 && existing.norm[0] === candidateRow.norm[0] && existing.norm[1] === candidateRow.norm[1]) {
+        return true;
+      }
+
+      // Check high cell-level overlap
+      const keyCells = candidateRow.norm.filter(c => c.length >= 5);
+      if (keyCells.length > 0) {
+        const existingSet = new Set(existing.norm.filter(c => c.length >= 5));
+        const hits = keyCells.filter(c => existingSet.has(c)).length;
+        if (hits / keyCells.length >= 0.75) return true;
+      }
+    }
+    return false;
+  }
+
+  function buildMarkdownTableFromParts(headers, alignments, rows) {
+    const colCount = headers.length;
+    const sep = Array.from({ length: colCount }, (_, i) => alignments[i] || '---');
+    const out = [
+      '| ' + headers.join(' | ') + ' |',
+      '| ' + sep.join(' | ') + ' |'
+    ];
+    rows.forEach(r => {
+      const cells = headers.map((_, idx) => r.raw[idx] || '—');
+      out.push('| ' + cells.join(' | ') + ' |');
+    });
+    return out.join('\n');
+  }
+
+  function consolidateToSingleFormulaTable(mdText) {
+    if (!mdText) return { text: '', mergedCount: 0 };
+
+    const tableRegex = /(?:^|\n)((?:\|[^\n]+\|\r?\n)+\|[ \t:|-]+\|\r?\n(?:\|[^\n]+\|(?:\r?\n|$))+)/g;
+    const matches = [];
+    let m;
+    while ((m = tableRegex.exec(mdText)) !== null) {
+      const fullMatch = m[0];
+      const tableBody = m[1];
+      const startIndex = m.index + (fullMatch.startsWith('\n') ? 1 : 0);
+      const endIndex = m.index + fullMatch.length;
+      const parsed = parseFullMarkdownTable(tableBody);
+      if (parsed && parsed.rows.length > 0) {
+        matches.push({ startIndex, endIndex, parsed });
+      }
+    }
+
+    // Only 0 or 1 table -> nothing to merge or remove
+    if (matches.length <= 1) {
+      return { text: mdText, mergedCount: 0 };
+    }
+
+    // Consolidate all subsequent tables into the first (primary) formula table, dropping duplicate rows
+    const primary = matches[0].parsed;
+    const combinedRows = [...primary.rows];
+
+    for (let i = 1; i < matches.length; i++) {
+      const extra = matches[i].parsed;
+      extra.rows.forEach(row => {
+        if (!isRowDuplicateInList(row, combinedRows)) {
+          // Map columns cleanly if column counts differ
+          if (extra.headers.length === primary.headers.length) {
+            combinedRows.push(row);
+          } else {
+            const mappedRaw = primary.headers.map((_, colIdx) => row.raw[colIdx] || '—');
+            combinedRows.push({
+              raw: mappedRaw,
+              norm: mappedRaw.map(normalizeCellForComparison)
+            });
+          }
+        }
+      });
+    }
+
+    const singleMergedTableMd = buildMarkdownTableFromParts(primary.headers, primary.alignments, combinedRows);
+
+    // Replace the first table with the consolidated single table and strip all secondary tables + their standalone headings
+    const replacements = [
+      { start: matches[0].startIndex, end: matches[0].endIndex, content: singleMergedTableMd }
+    ];
+
+    for (let i = 1; i < matches.length; i++) {
+      const current = matches[i];
+      const prefixText = mdText.slice(0, current.startIndex);
+      const headingMatch = prefixText.match(/(?:\n|^)(?:#{1,4}\s*[^\n]*?(?:bảng|tra cứu|tổng hợp|công thức|tóm tắt|lookup|reference)[^\n]*\n\s*)$/i);
+      const cutStart = headingMatch ? current.startIndex - headingMatch[0].length : current.startIndex;
+      replacements.push({ start: Math.max(0, cutStart), end: current.endIndex, content: '' });
+    }
+
+    let result = '';
+    let cursor = 0;
+    replacements.forEach(rep => {
+      if (rep.start >= cursor) {
+        result += mdText.slice(cursor, rep.start) + rep.content;
+        cursor = rep.end;
+      }
+    });
+    result += mdText.slice(cursor);
+    result = result.replace(/\n{3,}/g, '\n\n').trim();
+
+    return { text: result, mergedCount: matches.length - 1 };
+  }
+
+  /* =========================================================
+     4. UI RENDERING (SUBJECTS, SIDEBAR, MAIN VIEWER)
+     ========================================================= */
+  function renderSubjects() {
+    const bar = document.getElementById('subjectBar');
+    bar.innerHTML = '';
+    state.subjects.forEach(subj => {
+      const btn = document.createElement('button');
+      btn.className = 'subject-tab' + (subj.id === state.activeSubjectId ? ' active' : '');
+      btn.textContent = `${subj.name} (${subj.weeks.length})`;
+      btn.onclick = () => {
+        state.activeSubjectId = subj.id;
+        state.activeWeekIndex = 0;
+        saveState();
+        renderAll();
+      };
+      bar.appendChild(btn);
+    });
+
+    const addBtn = document.createElement('button');
+    addBtn.textContent = '+ Thêm môn học';
+    addBtn.onclick = () => {
+      const name = prompt('Nhập tên môn học mới:');
+      if (name && name.trim()) {
+        const id = 'subj_' + Date.now();
+        state.subjects.push({ id, name: name.trim(), weeks: [] });
+        state.activeSubjectId = id;
+        state.activeWeekIndex = 0;
+        saveState();
+        renderAll();
+      }
+    };
+    bar.appendChild(addBtn);
+  }
+
+  function escapeHtml(text) {
+    return String(text || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderSidebar() {
+    const subj = getActiveSubject();
+    const list = document.getElementById('weekList');
+    list.innerHTML = '';
+
+    const total = subj.weeks.length;
+    const completed = subj.weeks.filter(w => w.noted).length;
+    document.getElementById('progressText').textContent = `${completed} / ${total} tuần`;
+    document.getElementById('progressFill').style.width = total ? `${(completed / total) * 100}%` : '0%';
+
+    if (!total) {
+      list.innerHTML = '<div style="font-size:0.85rem; color:var(--text-muted);">Chưa có tuần học nào. Hãy tải lên file .ipynb/.json ở khung bên phải.</div>';
+      return;
+    }
+
+    subj.weeks.forEach((w, idx) => {
+      const item = document.createElement('button');
+      item.className = 'week-item' + (idx === state.activeWeekIndex ? ' active' : '');
+      item.title = w.title;
+      item.innerHTML = `
+        <span class="week-title">${escapeHtml(w.title)}</span>
+        <span class="status-tag ${w.noted ? 'done' : 'pending'}">${w.noted ? 'Noted!' : 'Chưa xong'}</span>
+      `;
+      item.onclick = () => {
+        state.activeWeekIndex = idx;
+        saveState();
+        renderMain();
+        renderSidebar();
+      };
+      list.appendChild(item);
+    });
+  }
+
+  function wrapTablesForSpaciousScroll(containerEl) {
+    if (!containerEl) return;
+    containerEl.querySelectorAll('table').forEach(table => {
+      if (table.parentElement && table.parentElement.classList.contains('table-scroll-wrap')) return;
+      const wrapper = document.createElement('div');
+      wrapper.className = 'table-scroll-wrap';
+      table.parentNode.insertBefore(wrapper, table);
+      wrapper.appendChild(table);
+    });
+  }
+
+  function renderMain() {
+    const subj = getActiveSubject();
+    const lectureCard = document.getElementById('lectureCard');
+
+    if (!subj.weeks.length) {
+      lectureCard.style.display = 'none';
+      return;
+    }
+
+    if (state.activeWeekIndex >= subj.weeks.length) state.activeWeekIndex = 0;
+    const week = subj.weeks[state.activeWeekIndex];
+
+    lectureCard.style.display = 'block';
+    document.getElementById('lectureTitle').textContent = week.title;
+    document.getElementById('lectureFileName').textContent = `Tệp nguồn: ${week.fileName}`;
+
+    const notedBtn = document.getElementById('notedBtn');
+    if (week.noted) {
+      notedBtn.className = 'success';
+      notedBtn.textContent = 'Đã đánh dấu Noted!';
+    } else {
+      notedBtn.className = '';
+      notedBtn.textContent = 'Đánh dấu Noted! (Đã xong)';
+    }
+
+    // Consolidate 2 formula/lookup tables into 1 single deduplicated table
+    const cleanSummary = consolidateToSingleFormulaTable(week.summary || '_Chưa có nội dung tóm tắt._');
+    const cleanRaw = consolidateToSingleFormulaTable(week.rawMarkdown || '_Không có nội dung gốc._');
+
+    const totalMerged = cleanSummary.mergedCount + cleanRaw.mergedCount;
+    const dedupBadge = document.getElementById('dedupBadge');
+    if (dedupBadge) {
+      dedupBadge.style.display = totalMerged > 0 ? 'inline-flex' : 'none';
+    }
+
+    const summaryEl = document.getElementById('tab-summary');
+    const rawEl = document.getElementById('tab-raw');
+    summaryEl.innerHTML = renderMarkdownSafe(cleanSummary.text);
+    rawEl.innerHTML = renderMarkdownSafe(cleanRaw.text);
+
+    wrapTablesForSpaciousScroll(summaryEl);
+    wrapTablesForSpaciousScroll(rawEl);
+
+    const questions = week.questions || [];
+    document.getElementById('qCount').textContent = questions.length;
+    renderQuestions(questions);
+    switchSubTab(currentSubTab);
+  }
+
+  function renderQuestions(questions) {
+    const container = document.getElementById('questionsContainer');
+    container.innerHTML = '';
+    if (!questions.length) {
+      container.innerHTML = '<div style="font-size:0.875rem; color:var(--text-muted);">Không tìm thấy câu hỏi hoặc bài tập nào trong file gốc của tuần này.</div>';
+      return;
+    }
+
+    questions.forEach((q, idx) => {
+      const box = document.createElement('div');
+      box.className = 'question-box';
+      box.innerHTML = `
+        <div style="margin-bottom:8px;">
+          <strong>Câu ${idx + 1}</strong>
+        </div>
+        <div class="markdown-body">${renderMarkdownSafe(q.text)}</div>
+        <div id="q-sol-${idx}" class="question-solution markdown-body" style="${q.solution ? '' : 'display:none;'}">
+          ${q.solution ? renderMarkdownSafe(q.solution) : ''}
+        </div>
+      `;
+      wrapTablesForSpaciousScroll(box);
+      container.appendChild(box);
+    });
+  }
+
+  function switchSubTab(tab) {
+    currentSubTab = tab;
+    document.querySelectorAll('.sub-tab').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tab === tab);
+    });
+    document.getElementById('tab-summary').style.display = tab === 'summary' ? 'block' : 'none';
+    document.getElementById('tab-questions').style.display = tab === 'questions' ? 'block' : 'none';
+    document.getElementById('tab-raw').style.display = tab === 'raw' ? 'block' : 'none';
+    renderKaTeX(document.getElementById('lectureCard'));
+  }
+
+  /* =========================================================
+     5. MATH-PROTECTION PIPELINE (REGEX PLACEHOLDERS + KATEX)
+     ========================================================= */
+  function normalizeMathTex(rawTex) {
+    return rawTex
+      .replace(/\\mathbb\{1\}/g, '\\mathbf{1}')
+      .replace(/\\mathbb\s+1(?![0-9A-Za-z])/g, '\\mathbf{1}')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  function renderMarkdownSafe(mdText) {
+    if (!mdText) return '';
+    const mathTokens = [];
+    const codeTokens = [];
+
+    const createMathPlaceholder = (match) => {
+      const idx = mathTokens.length;
+      mathTokens.push(normalizeMathTex(match));
+      return `@@EOSMATH_${idx}@@`;
+    };
+
+    const createCodePlaceholder = (match) => {
+      const idx = codeTokens.length;
+      codeTokens.push(match);
+      return `@@EOSCODE_${idx}@@`;
+    };
+
+    // Step 1: Isolate fenced code blocks and inline code
+    let text = String(mdText)
+      .replace(/```[\s\S]*?```/g, createCodePlaceholder)
+      .replace(/~~~[\s\S]*?~~~/g, createCodePlaceholder)
+      .replace(/`[^`\n]+`/g, createCodePlaceholder);
+
+    // Step 2: Regex extraction for all math blocks ($$...$$, \[...\], $...$, \(...\))
+    text = text.replace(
+      /\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$(?!\s)(?:\\.|[^$\\\n])+(?<!\s)\$/g,
+      createMathPlaceholder
+    );
+
+    // Step 3: Restore code blocks before Markdown parsing
+    text = text.replace(/@@EOSCODE_(\d+)@@/g, (_, idx) => codeTokens[Number(idx)]);
+
+    // Step 4: Parse Markdown (preserves <br> tags inside tables)
+    let html = window.marked ? marked.parse(text) : text;
+
+    // Step 5: Restore protected math expressions verbatim
+    html = html.replace(/@@EOSMATH_(\d+)@@/g, (_, idx) => mathTokens[Number(idx)]);
+
+    return html;
+  }
+
+  function renderKaTeX(targetElement) {
+    if (!targetElement) return;
+    if (typeof window.renderMathInElement === 'function') {
+      window.renderMathInElement(targetElement, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '\\[', right: '\\]', display: true },
+          { left: '$', right: '$', display: false },
+          { left: '\\(', right: '\\)', display: false }
+        ],
+        throwOnError: false,
+        strict: false,
+        ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      });
+    } else {
+      setTimeout(() => renderKaTeX(targetElement), 120);
+    }
+  }
+
+  /* =========================================================
+     6. WEEK ACTIONS & NOTEBOOK / JSON FILE HANDLERS
+     ========================================================= */
+  function toggleNoted() {
+    const subj = getActiveSubject();
+    if (!subj.weeks.length) return;
+    subj.weeks[state.activeWeekIndex].noted = !subj.weeks[state.activeWeekIndex].noted;
+    saveState();
+    renderSidebar();
+    renderMain();
+  }
+
+  function deleteCurrentWeek() {
+    const subj = getActiveSubject();
+    if (!subj.weeks.length) return;
+    if (!confirm(`Xóa "${subj.weeks[state.activeWeekIndex].title}" khỏi danh sách?`)) return;
+    subj.weeks.splice(state.activeWeekIndex, 1);
+    if (state.activeWeekIndex > 0) state.activeWeekIndex--;
+    saveState();
+    renderAll();
+  }
+
+  function setupDragAndDrop() {
+    const dz = document.getElementById('dropzone');
+    dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+    dz.addEventListener('drop', e => {
+      e.preventDefault();
+      dz.classList.remove('dragover');
+      if (e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
+    });
+  }
+
+  function extractQuestionsFromMarkdown(mdText) {
+    const lines = mdText.split('\n');
+    const questions = [];
+    let buffer = [];
+    let capturing = false;
+
+    const triggerRegex = /^(?:>\s*)?(?:#+\s*)?(?:\*\*)?(?:W\d+-[A-Z0-9]+|Câu\s*\d+|Bài\s*\d+|Ví dụ\s*\d+|Bài tập|Question\s*\d+|Exercise\s*\d+|Problem\s*\d+)/i;
+
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i].trim();
+      if (triggerRegex.test(line)) {
+        if (capturing && buffer.length) {
+          questions.push({ text: buffer.join('\n').trim(), solution: '' });
+          buffer = [];
+        }
+        capturing = true;
+        buffer.push(lines[i]);
+      } else if (capturing) {
+        if (/^#{1,3}\s+/.test(line) && !triggerRegex.test(line)) {
+          questions.push({ text: buffer.join('\n').trim(), solution: '' });
+          buffer = [];
+          capturing = false;
+        } else {
+          buffer.push(lines[i]);
+        }
+      }
+    }
+    if (capturing && buffer.length) {
+      questions.push({ text: buffer.join('\n').trim(), solution: '' });
+    }
+    return questions;
+  }
+
+  function parseNotebookContent(parsedJson) {
+    if (!parsedJson || !Array.isArray(parsedJson.cells)) {
+      throw new Error('File không đúng cấu trúc Jupyter Notebook (thiếu danh sách cells).');
+    }
+
+    const mdParts = [];
+    parsedJson.cells.forEach(cell => {
+      const src = Array.isArray(cell.source) ? cell.source.join('') : (cell.source || '');
+      if (!src.trim()) return;
+
+      if (cell.cell_type === 'markdown') {
+        mdParts.push(src);
+      } else if (cell.cell_type === 'code') {
+        mdParts.push('```python\n' + src + '\n```');
+      }
+    });
+
+    return mdParts.join('\n\n---\n\n');
+  }
+
+  function extractWeekNumber(fileName, fallbackIndex) {
+    const match = fileName.match(/(?:week|w|tuan|tuần)[_\-\s]*0*(\d+)/i) || fileName.match(/(\d+)/);
+    return match ? parseInt(match[1], 10) : fallbackIndex;
+  }
+
+  async function handleFiles(fileList) {
+    const files = Array.from(fileList).filter(f => /\.(ipynb|json)$/i.test(f.name));
+    const statusEl = document.getElementById('importStatus');
+    if (!files.length) {
+      statusEl.textContent = 'Vui lòng chọn file có định dạng .ipynb hoặc .json.';
+      return;
+    }
+
+    files.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+    const subj = getActiveSubject();
+
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      statusEl.textContent = `Đang xử lý (${i + 1}/${files.length}): ${file.name}...`;
+
+      try {
+        const text = await file.text();
+        const json = JSON.parse(text);
+        const rawMarkdown = parseNotebookContent(json);
+        const weekNum = extractWeekNumber(file.name, subj.weeks.length + 1);
+        const cleanName = file.name.replace(/\.(ipynb|json)$/i, '');
+        const title = `Tuần ${weekNum}: ${cleanName}`;
+        const questions = extractQuestionsFromMarkdown(rawMarkdown);
+        const summary = '_Chưa có bản tóm tắt. Bạn vẫn có thể xem toàn bộ **Nội dung bài giảng gốc** và **Câu hỏi trong file gốc** ở các tab bên cạnh._';
+
+        const existingIdx = subj.weeks.findIndex(w => w.fileName === file.name);
+        const weekObj = {
+          title,
+          fileName: file.name,
+          rawMarkdown,
+          summary,
+          questions,
+          noted: false
+        };
+
+        if (existingIdx >= 0) {
+          weekObj.noted = subj.weeks[existingIdx].noted;
+          subj.weeks[existingIdx] = weekObj;
+          state.activeWeekIndex = existingIdx;
+        } else {
+          subj.weeks.push(weekObj);
+          state.activeWeekIndex = subj.weeks.length - 1;
+        }
+
+        saveState();
+        renderAll();
+      } catch (err) {
+        statusEl.textContent = `Lỗi khi xử lý ${file.name}: ${err.message}`;
+        return;
+      }
+    }
+
+    statusEl.textContent = `Hoàn tất nhập ${files.length} bài giảng vào môn ${subj.name}.`;
+  }
+
+  function exportData() {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `EOS_Study_Data_${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function importData(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      try {
+        const imported = JSON.parse(e.target.result);
+        if (imported && Array.isArray(imported.subjects)) {
+          state = imported;
+          saveState();
+          renderAll();
+          document.getElementById('importStatus').textContent = 'Đã khôi phục dữ liệu ôn thi thành công.';
+        } else {
+          document.getElementById('importStatus').textContent = 'File JSON không đúng định dạng sao lưu của hệ thống.';
+        }
+      } catch (err) {
+        document.getElementById('importStatus').textContent = 'Lỗi đọc file JSON: ' + err.message;
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  function renderAll() {
+    renderSubjects();
+    renderSidebar();
+    renderMain();
+  }
+
+  window.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
