@@ -1105,11 +1105,235 @@
       ]
     },
     {
+      "id": "calc2",
+      "name": "Giải tích 2",
+      "weeks": [
+        {
+          "title": "Chương 1: Vector & Hình học Không gian (R³)",
+          "fileName": "calculus2-chapter1.pdf",
+          "rawMarkdown": "## Chương 1: Vector và Hình học Không gian (UET Calculus 2)\nNội dung bám sát slide `calculus2-chapter1.pdf` (177 trang): Hệ tọa độ $\\mathbb{R}^3$, Vector, Tích vô hướng, Tích có hướng, Đường thẳng & Mặt phẳng trong không gian, Mặt trụ & 6 Mặt bậc hai.",
+          "summary": "### 1. Tóm Tắt Trọng Tâm & Định Nghĩa Cốt Lõi\n- **Vector trong $\\mathbb{R}^3$:** $\\mathbf{a} = \\langle a_1, a_2, a_3 \\rangle = a_1\\mathbf{i} + a_2\\mathbf{j} + a_3\\mathbf{k}$, độ dài $|\\mathbf{a}| = \\sqrt{a_1^2 + a_2^2 + a_3^2}$.\n- **Tích vô hướng (Dot Product):** Cho ra một **số thực**; dùng để tính góc giữa 2 vector, kiểm tra vuông góc ($\\mathbf{a}\\cdot\\mathbf{b} = 0$) và tính hình chiếu.\n- **Tích có hướng (Cross Product):** Chỉ xác định trong $\\mathbb{R}^3$, cho ra một **vector vuông góc** với cả $\\mathbf{a}$ và $\\mathbf{b}$; độ dài bằng diện tích hình bình hành tạo bởi $\\mathbf{a}, \\mathbf{b}$.\n- **Tích hỗn tạp (Scalar Triple Product):** $|\\mathbf{a}\\cdot(\\mathbf{b}\\times\\mathbf{c})|$ là thể tích hình hộp tạo bởi 3 vector $\\mathbf{a}, \\mathbf{b}, \\mathbf{c}$. Nếu bằng $0$ thì 3 vector đồng phẳng.\n- **Đường thẳng & Mặt phẳng:** Đường thẳng xác định bởi điểm $P_0(x_0,y_0,z_0)$ và vector chỉ phương $\\mathbf{v} = \\langle a,b,c\\rangle$; Mặt phẳng xác định bởi điểm $P_0$ và vector pháp tuyến $\\mathbf{n} = \\langle A,B,C\\rangle$.\n- **6 Mặt bậc hai (Quadric Surfaces):** Ellipsoid ($\\frac{x^2}{a^2}+\\frac{y^2}{b^2}+\\frac{z^2}{c^2}=1$), Elliptic Paraboloid ($z = \\frac{x^2}{a^2}+\\frac{y^2}{b^2}$), Hyperbolic Paraboloid — yên ngựa ($z = \\frac{x^2}{a^2}-\\frac{y^2}{b^2}$), Cone ($z^2 = \\frac{x^2}{a^2}+\\frac{y^2}{b^2}$), Hyperboloid 1 tầng ($\\frac{x^2}{a^2}+\\frac{y^2}{b^2}-\\frac{z^2}{c^2}=1$), Hyperboloid 2 tầng ($-\\frac{x^2}{a^2}-\\frac{y^2}{b^2}+\\frac{z^2}{c^2}=1$).\n\n### 2. Bảng Công Thức EOS Chuẩn KaTeX\n| Khái niệm / Đối tượng | Công thức chuẩn | Lưu ý & Bẫy thi EOS |\n| --- | --- | --- |\n| Tích vô hướng & Góc | $\\mathbf{a}\\cdot\\mathbf{b} = a_1b_1+a_2b_2+a_3b_3 = |\\mathbf{a}||\\mathbf{b}|\\cos\\theta$ | $\\mathbf{a}\\perp\\mathbf{b} \\iff \\mathbf{a}\\cdot\\mathbf{b}=0$ |\n| Hình chiếu vô hướng & vector | $\\mathrm{comp}_{\\mathbf{a}}\\mathbf{b} = \\frac{\\mathbf{a}\\cdot\\mathbf{b}}{|\\mathbf{a}|}$, $\\mathrm{proj}_{\\mathbf{a}}\\mathbf{b} = \\frac{\\mathbf{a}\\cdot\\mathbf{b}}{|\\mathbf{a}|^2}\\mathbf{a}$ | Chú ý thứ tự: chiếu $\\mathbf{b}$ **lên** $\\mathbf{a}$ chia cho $|\\mathbf{a}|$ |\n| Tích có hướng | $\\mathbf{a}\\times\\mathbf{b} = \\begin{vmatrix}\\mathbf{i}&\\mathbf{j}&\\mathbf{k}\\\\a_1&a_2&a_3\\\\b_1&b_2&b_3\\end{vmatrix}$, $|\\mathbf{a}\\times\\mathbf{b}|=|\\mathbf{a}||\\mathbf{b}|\\sin\\theta$ | Phản giao hoán: $\\mathbf{b}\\times\\mathbf{a} = -(\\mathbf{a}\\times\\mathbf{b})$ |\n| Diện tích tam giác $ABC$ | $S_{\\triangle ABC} = \\frac{1}{2}|\\overrightarrow{AB}\\times\\overrightarrow{AC}|$ | Quên nhân $\\frac{1}{2}$ là bẫy rất hay gặp! |\n| Phương trình đường thẳng | $\\mathbf{r}(t) = \\mathbf{r}_0 + t\\mathbf{v} \\iff \\frac{x-x_0}{a}=\\frac{y-y_0}{b}=\\frac{z-z_0}{c}$ | Nếu 1 thành phần của $\\mathbf{v}$ bằng $0$ thì viết dạng tham số |\n| Phương trình mặt phẳng | $A(x-x_0)+B(y-y_0)+C(z-z_0)=0 \\iff Ax+By+Cz+D=0$ | Vector pháp tuyến $\\mathbf{n}=\\langle A,B,C\\rangle$ |\n| Khoảng cách điểm $M_1$ tới mp | $d(M_1, (P)) = \\frac{|Ax_1+By_1+Cz_1+D|}{\\sqrt{A^2+B^2+C^2}}$ | Đưa $D$ về **cùng một vế** trước khi thế tọa độ! |",
+          "questions": [
+            {
+              "text": "**C1-Q1:** Cho $\\mathbf{a} = \\langle 2, -1, 3 \\rangle$ và $\\mathbf{b} = \\langle 1, 4, -2 \\rangle$. Tính tích vô hướng $\\mathbf{a}\\cdot\\mathbf{b}$ và tích có hướng $\\mathbf{a}\\times\\mathbf{b}$.",
+              "solution": "**Lời giải:**\n- $\\mathbf{a}\\cdot\\mathbf{b} = 2(1) + (-1)(4) + 3(-2) = 2 - 4 - 6 = -8$.\n- $\\mathbf{a}\\times\\mathbf{b} = \\langle (-1)(-2)-3(4),\\; -(2(-2)-3(1)),\\; 2(4)-(-1)(1)\\rangle = \\langle -10, 7, 9\\rangle$."
+            },
+            {
+              "text": "**C1-Q2:** Viết phương trình mặt phẳng đi qua 3 điểm $A(1,0,0)$, $B(0,2,0)$, $C(0,0,3)$ và tính khoảng cách từ gốc tọa độ $O(0,0,0)$ đến mặt phẳng đó.",
+              "solution": "**Lời giải:**\n- Phương trình đoạn chắn: $\\frac{x}{1} + \\frac{y}{2} + \\frac{z}{3} = 1 \\iff 6x + 3y + 2z - 6 = 0$.\n- Khoảng cách: $d(O, (P)) = \\frac{|0+0+0-6|}{\\sqrt{6^2+3^2+2^2}} = \\frac{6}{\\sqrt{49}} = \\frac{6}{7}$."
+            },
+            {
+              "text": "**C1-Q3:** Nhận diện mặt bậc hai có phương trình $4x^2 - y^2 + 2z^2 + 4 = 0$.",
+              "solution": "**Lời giải:**\nChia hai vế cho $-4$: $-x^2 + \\frac{y^2}{4} - \\frac{z^2}{2} = 1$. Có **2 dấu trừ, 1 dấu cộng** ở vế trái và vế phải $= 1$ $\\Rightarrow$ **Hyperboloid hai tầng** (trục đối xứng $Oy$)."
+            }
+          ],
+          "noted": false
+        },
+        {
+          "title": "Chương 2: Hàm Vector & Chuyển động Không gian",
+          "fileName": "Calculus2-chapter2-2026.pdf",
+          "rawMarkdown": "## Chương 2: Hàm Vector (UET Calculus 2)\nNội dung bám sát slide `Calculus2-chapter2-2026.pdf` (101 trang): Hàm vector, Đạo hàm & tích phân hàm vector, Độ dài cung, Khung TNB, Độ cong, Vận tốc & Gia tốc, Các định luật Kepler.",
+          "summary": "### 1. Tóm Tắt Trọng Tâm & Định Nghĩa Cốt Lõi\n- **Hàm vector:** $\\mathbf{r}(t) = \\langle f(t), g(t), h(t) \\rangle$. Giới hạn, đạo hàm, tích phân thực hiện **theo từng thành phần**.\n- **Độ dài cung (Arc Length):** $L = \\int_a^b |\\mathbf{r}'(t)|\\,dt = \\int_a^b \\sqrt{(x'(t))^2+(y'(t))^2+(z'(t))^2}\\,dt$.\n- **Khung Frenet–Serret $(\\mathbf{T}, \\mathbf{N}, \\mathbf{B})$:**\n  - Tiếp tuyến đơn vị: $\\mathbf{T}(t) = \\frac{\\mathbf{r}'(t)}{|\\mathbf{r}'(t)|}$.\n  - Pháp tuyến chính đơn vị: $\\mathbf{N}(t) = \\frac{\\mathbf{T}'(t)}{|\\mathbf{T}'(t)|}$ (luôn vuông góc $\\mathbf{T}$ vì $|\\mathbf{T}|=1$).\n  - Pháp tuyến thứ hai (Binormal): $\\mathbf{B}(t) = \\mathbf{T}(t) \\times \\mathbf{N}(t)$.\n- **Độ cong (Curvature $\\kappa$):** Đo tốc độ đổi hướng của đường cong; đường tròn bán kính $R$ có độ cong hằng $\\kappa = \\frac{1}{R}$.\n- **Chuyển động trong không gian:** Vận tốc $\\mathbf{v}(t) = \\mathbf{r}'(t)$, tốc độ $v(t) = |\\mathbf{v}(t)|$, gia tốc $\\mathbf{a}(t) = \\mathbf{v}'(t) = a_T\\mathbf{T} + a_N\\mathbf{N}$.\n\n### 2. Bảng Công Thức EOS Chuẩn KaTeX\n| Đại lượng | Công thức chuẩn | Lưu ý & Bẫy thi EOS |\n| --- | --- | --- |\n| Độ dài đường xoắn ốc $\\langle a\\cos t, a\\sin t, bt\\rangle$ | $|\\mathbf{r}'(t)| = \\sqrt{a^2 + b^2} \\Rightarrow L = (t_2-t_1)\\sqrt{a^2+b^2}$ | Công thức tính nhanh cực hay ra thi! |\n| Độ cong $\\kappa(t)$ (tổng quát 3D) | $\\kappa(t) = \\frac{|\\mathbf{T}'(t)|}{|\\mathbf{r}'(t)|} = \\frac{|\\mathbf{r}'(t)\\times\\mathbf{r}''(t)|}{|\\mathbf{r}'(t)|^3}$ | Mẫu là **lũy thừa 3** $|\\mathbf{r}'(t)|^3$, đừng nhầm mũ 2! |\n| Độ cong đồ thị $y = f(x)$ | $\\kappa(x) = \\frac{|f''(x)|}{[1 + (f'(x))^2]^{3/2}}$ | Tham số hóa $\\mathbf{r}(x)=\\langle x, f(x), 0\\rangle$ |\n| Gia tốc tiếp tuyến $a_T$ | $a_T = v'(t) = \\frac{\\mathbf{r}'(t)\\cdot\\mathbf{r}''(t)}{|\\mathbf{r}'(t)|}$ | $a_T = 0$ khi tốc độ không đổi (chuyển động đều) |\n| Gia tốc pháp tuyến $a_N$ | $a_N = \\kappa v^2 = \\frac{|\\mathbf{r}'(t)\\times\\mathbf{r}''(t)|}{|\\mathbf{r}'(t)|} = \\sqrt{|\\mathbf{a}|^2 - a_T^2}$ | Luôn không âm ($a_N \\ge 0$) |",
+          "questions": [
+            {
+              "text": "**C2-Q1:** Tính độ dài đường cong xoắn ốc $\\mathbf{r}(t) = \\langle 3\\cos t, 3\\sin t, 4t \\rangle$ với $0 \\le t \\le 2\\pi$.",
+              "solution": "**Lời giải:**\n$\\mathbf{r}'(t) = \\langle -3\\sin t, 3\\cos t, 4 \\rangle \\Rightarrow |\\mathbf{r}'(t)| = \\sqrt{9\\sin^2 t + 9\\cos^2 t + 16} = \\sqrt{25} = 5$.\nĐộ dài cung: $L = \\int_0^{2\\pi} 5\\,dt = 10\\pi$."
+            },
+            {
+              "text": "**C2-Q2:** Tìm độ cong $\\kappa(t)$ của đường xoắn ốc $\\mathbf{r}(t) = \\langle a\\cos t, a\\sin t, bt \\rangle$.",
+              "solution": "**Lời giải:**\n$|\\mathbf{r}'(t)| = \\sqrt{a^2+b^2}$, $\\mathbf{r}''(t) = \\langle -a\\cos t, -a\\sin t, 0\\rangle$.\n$|\\mathbf{r}'\\times\\mathbf{r}''| = a\\sqrt{a^2+b^2} \\Rightarrow \\kappa = \\frac{a\\sqrt{a^2+b^2}}{(a^2+b^2)^{3/2}} = \\frac{a}{a^2+b^2}$."
+            }
+          ],
+          "noted": false
+        },
+        {
+          "title": "Chương 3: Hàm Nhiều Biến, Đạo hàm Riêng & Cực trị",
+          "fileName": "uetCalculus2-chapter3p1..3p4-2026.pdf",
+          "rawMarkdown": "## Chương 3: Hàm Nhiều Biến (UET Calculus 2)\nGồm 4 phần slide (`chapter3p1` đến `chapter3p4`): Hàm nhiều biến & Giới hạn, Đạo hàm riêng & Mặt phẳng tiếp xúc, Quy tắc dây chuyền & Đạo hàm hàm ẩn & Gradient/Đạo hàm theo hướng, Cực trị tự do & Nhân tử Lagrange.",
+          "summary": "### 1. Tóm Tắt Trọng Tâm & Định Nghĩa Cốt Lõi\n- **Giới hạn hàm nhiều biến:** Để chứng minh giới hạn **không tồn tại**, chỉ ra 2 đường tiến tới $(a,b)$ (như $y=kx$, $y=x^2$) cho 2 kết quả khác nhau. Để chứng minh **tồn tại**, dùng kẹp hoặc tọa độ cực ($r\\to 0$ độc lập $\\theta$).\n- **Đạo hàm riêng & Clairaut:** Nếu $f_{xy}, f_{yx}$ liên tục trên đĩa mở chứa $(a,b)$ thì $f_{xy}(a,b) = f_{yx}(a,b)$.\n- **Mặt phẳng tiếp xúc & Xấp xỉ tuyến tính:** Tại $(a,b)$: $L(x,y) = f(a,b) + f_x(a,b)(x-a) + f_y(a,b)(y-b)$.\n- **Gradient & Đạo hàm theo hướng:** $\\nabla f = \\langle f_x, f_y, f_z \\rangle$. Đạo hàm theo hướng vector **đơn vị** $\\mathbf{u}$: $D_{\\mathbf{u}} f = \\nabla f \\cdot \\mathbf{u}$. Giá trị lớn nhất của $D_{\\mathbf{u}} f$ là $|\\nabla f|$ đạt được theo hướng $\\nabla f$.\n- **Cực trị tự do:** Giải hệ $f_x = 0, f_y = 0$ tìm điểm dừng, rồi xét biệt thức Hessian $D = f_{xx}f_{yy} - (f_{xy})^2$.\n- **Cực trị có điều kiện (Nhân tử Lagrange):** Tối ưu $f(x,y,z)$ với ràng buộc $g(x,y,z) = k$: giải hệ $\\nabla f = \\lambda \\nabla g$ và $g(x,y,z) = k$.\n\n### 2. Bảng Công Thức EOS Chuẩn KaTeX\n| Chủ đề | Công thức chuẩn | Lưu ý & Bẫy thi EOS |\n| --- | --- | --- |\n| Vi phân toàn phần | $dz = f_x\\,dx + f_y\\,dy$ | Dùng xấp xỉ $\\Delta z \\approx dz$ khi $\\Delta x, \\Delta y$ nhỏ |\n| Quy tắc dây chuyền (Chain Rule) | $\\frac{dz}{dt} = \\frac{\\partial z}{\\partial x}\\frac{dx}{dt} + \\frac{\\partial z}{\\partial y}\\frac{dy}{dt}$ | Vẽ sơ đồ cây biến trung gian để không sót nhánh |\n| Đạo hàm hàm ẩn $F(x,y)=0$ | $\\frac{dy}{dx} = -\\frac{F_x}{F_y}$ ($F_y \\neq 0$); với $F(x,y,z)=0$: $\\frac{\\partial z}{\\partial x} = -\\frac{F_x}{F_z}$ | Nhớ **dấu trừ** đằng trước! |\n| Đạo hàm theo hướng | $D_{\\mathbf{u}}f(a,b) = \\nabla f(a,b)\\cdot\\mathbf{u}$ với $|\\mathbf{u}|=1$ | **Bẫy cực hay gặp:** Nếu đề cho $\\mathbf{v}$ chưa đơn vị, PHẢI chia cho $|\\mathbf{v}|$! |\n| Tiêu chuẩn đạo hàm cấp 2 | $D = f_{xx}f_{yy} - f_{xy}^2$: $D>0, f_{xx}>0 \\to$ Cực tiểu; $D>0, f_{xx}<0 \\to$ Cực đại; $D<0 \\to$ Yên ngựa | $D = 0$: chưa kết luận được! |\n| Nhân tử Lagrange | $\\nabla f(x,y,z) = \\lambda \\nabla g(x,y,z),\\; g(x,y,z)=k$ | Luôn xét riêng trường hợp $\\lambda = 0$ hoặc biến $= 0$ |",
+          "questions": [
+            {
+              "text": "**C3-Q1:** Cho $f(x,y) = x^2y + 3y^3$. Tính đạo hàm theo hướng của $f$ tại điểm $(1,2)$ theo hướng vector $\\mathbf{v} = \\langle 3, 4 \\rangle$.",
+              "solution": "**Lời giải:**\n- $\\nabla f = \\langle 2xy, x^2+9y^2 \\rangle \\Rightarrow \\nabla f(1,2) = \\langle 4, 37 \\rangle$.\n- Chuẩn hóa: $\\mathbf{u} = \\frac{\\mathbf{v}}{|\\mathbf{v}|} = \\langle \\frac{3}{5}, \\frac{4}{5} \\rangle$.\n- $D_{\\mathbf{u}}f(1,2) = 4(\\frac{3}{5}) + 37(\\frac{4}{5}) = \\frac{12 + 148}{5} = 32$."
+            },
+            {
+              "text": "**C3-Q2:** Phân loại các điểm dừng của hàm $f(x,y) = x^3 + y^3 - 3xy$.",
+              "solution": "**Lời giải:**\n- $f_x = 3x^2 - 3y = 0$, $f_y = 3y^2 - 3x = 0 \\Rightarrow$ điểm dừng $(0,0)$ và $(1,1)$.\n- $D = (6x)(6y) - (-3)^2 = 36xy - 9$.\n- Tại $(0,0)$: $D = -9 < 0 \\Rightarrow$ **Điểm yên ngựa**.\n- Tại $(1,1)$: $D = 27 > 0, f_{xx}=6>0 \\Rightarrow$ **Cực tiểu địa phương**."
+            }
+          ],
+          "noted": false
+        },
+        {
+          "title": "Chương 4: Tích phân Nhiều lớp & Đổi biến Jacobian",
+          "fileName": "Calculus2-chapter4p1..4p6-2026.pdf",
+          "rawMarkdown": "## Chương 4: Tích phân Nhiều lớp (UET Calculus 2)\nGồm 6 phần slide (`chapter4p1` đến `chapter4p6`): Tích phân 2 lớp trên hình chữ nhật & miền tổng quát, Tọa độ cực, Ứng dụng (khối lượng, tâm khối, mô-men), Diện tích bề mặt, Tích phân 3 lớp (Descartes, trụ, cầu), Đổi biến Jacobian.",
+          "summary": "### 1. Tóm Tắt Trọng Tâm & Định Nghĩa Cốt Lõi\n- **Định lý Fubini:** Nếu $f$ liên tục trên hình chữ nhật $[a,b]\\times[c,d]$, ta có thể tính tích phân lặp theo thứ tự $dx\\,dy$ hoặc $dy\\,dx$ đều cho kết quả như nhau.\n- **Đổi thứ tự tích phân trên miền tổng quát:** Vẽ phác thảo miền $D$ từ các cận đề cho, rồi chiếu sang trục còn lại để đọc cận mới (dùng khi hàm không có nguyên hàm sơ cấp như $e^{y^2}, \\frac{\\sin x}{x}$).\n- **Tọa độ cực (2D):** $x = r\\cos\\theta, y = r\\sin\\theta$, $x^2+y^2=r^2$, phần tử diện tích **$dA = r\\,dr\\,d\\theta$**.\n- **Tọa độ trụ (3D):** $(r,\\theta,z)$ với $x=r\\cos\\theta, y=r\\sin\\theta, z=z$, **$dV = r\\,dz\\,dr\\,d\\theta$** (mạnh cho hình trụ, nón, paraboloid).\n- **Tọa độ cầu (3D):** $(\\rho,\\theta,\\phi)$ với $x=\\rho\\sin\\phi\\cos\\theta, y=\\rho\\sin\\phi\\sin\\theta, z=\\rho\\cos\\phi$, **$dV = \\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta$** ($0\\le\\phi\\le\\pi$).\n- **Đổi biến tổng quát (Jacobian):** $\\iint_R f(x,y)\\,dA = \\iint_S f(x(u,v), y(u,v)) \\left|\\frac{\\partial(x,y)}{\\partial(u,v)}\\right| du\\,dv$.\n\n### 2. Bảng Công Thức EOS Chuẩn KaTeX\n| Phép toán / Hệ tọa độ | Công thức chuẩn | Lưu ý & Bẫy thi EOS |\n| --- | --- | --- |\n| Tọa độ cực (2D) | $\\iint_D f(x,y)\\,dA = \\int_\\alpha^\\beta\\int_{h_1(\\theta)}^{h_2(\\theta)} f(r\\cos\\theta, r\\sin\\theta)\\,r\\,dr\\,d\\theta$ | **Quên nhân hệ số $r$** là lỗi sai kinh điển nhất! |\n| Diện tích mặt $z = f(x,y)$ | $A(S) = \\iint_D \\sqrt{1 + (f_x)^2 + (f_y)^2}\\,dA$ | Nếu $z = ax+by+c$ thì diện tích $= \\sqrt{1+a^2+b^2}\\cdot\\mathrm{Area}(D)$ |\n| Khối lượng & Tâm khối | $m = \\iint_D \\rho\\,dA$, $\\bar{x} = \\frac{1}{m}\\iint_D x\\rho\\,dA$, $\\bar{y} = \\frac{1}{m}\\iint_D y\\rho\\,dA$ | Tương tự cho 3D với $\\iiint_E$ |\n| Tọa độ trụ (3D) | $dV = r\\,dz\\,dr\\,d\\theta$, $x^2+y^2=r^2$ | Nón $z = \\sqrt{x^2+y^2}$ trở thành $z = r$ |\n| Tọa độ cầu (3D) | $dV = \\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta$, $x^2+y^2+z^2=\\rho^2$ | Góc cực $\\phi \\in [0, \\pi]$ (không phải $2\\pi$!) |\n| Định thức Jacobian 2D | $J = \\frac{\\partial(x,y)}{\\partial(u,v)} = \\begin{vmatrix}x_u & x_v\\\\y_u & y_v\\end{vmatrix} = x_u y_v - x_v y_u$ | Luôn lấy **trị tuyệt đối $|J|$** trong tích phân! |",
+          "questions": [
+            {
+              "text": "**C4-Q1:** Tính $I = \\iint_D (x^2 + y^2)\\,dA$ với $D$ là hình tròn $x^2 + y^2 \\le 4$.",
+              "solution": "**Lời giải:**\nĐổi sang tọa độ cực: $0 \\le r \\le 2$, $0 \\le \\theta \\le 2\\pi$, $dA = r\\,dr\\,d\\theta$.\n$I = \\int_0^{2\\pi} d\\theta \\int_0^2 r^2 \\cdot r\\,dr = 2\\pi \\left[\\frac{r^4}{4}\\right]_0^2 = 2\\pi \\cdot 4 = 8\\pi$."
+            },
+            {
+              "text": "**C4-Q2:** Tính định thức Jacobian $\\frac{\\partial(x,y)}{\\partial(u,v)}$ của phép biến đổi $x = 2u + 3v$, $y = u - 4v$.",
+              "solution": "**Lời giải:**\n$J = \\begin{vmatrix} 2 & 3 \\\\ 1 & -4 \\end{vmatrix} = 2(-4) - 3(1) = -11 \\Rightarrow |J| = 11$."
+            }
+          ],
+          "noted": false
+        },
+        {
+          "title": "Chương 5: Giải tích Vector (Green, Stokes, Gauss)",
+          "fileName": "Calculus2-chapter5p1..5p4-2026.pdf",
+          "rawMarkdown": "## Chương 5: Giải tích Vector (UET Calculus 2)\nGồm 4 phần slide (`chapter5p1` đến `chapter5p4`): Trường vector & Tích phân đường, Toán tử Curl & Div, Tích phân mặt loại 1 & 2, Định lý Stokes & Định lý Gauss–Ostrogradsky.",
+          "summary": "### 1. Tóm Tắt Trọng Tâm & Định Nghĩa Cốt Lõi\n- **Trường vector bảo toàn (Conservative):** $\\mathbf{F} = \\nabla f$. Trên miền đơn liên $\\mathbb{R}^2$: bảo toàn $\\iff P_y = Q_x$. Trên $\\mathbb{R}^3$: bảo toàn $\\iff \\mathrm{curl}\\,\\mathbf{F} = \\mathbf{0}$.\n- **Định lý Cơ bản Tích phân đường:** Nếu $\\mathbf{F} = \\nabla f$ thì $\\int_C \\mathbf{F}\\cdot d\\mathbf{r} = f(\\mathbf{r}(b)) - f(\\mathbf{r}(a))$ (độc lập đường đi; bằng $0$ trên đường cong kín!).\n- **Định lý Green (2D):** Liên hệ tích phân đường kín định hướng dương (ngược chiều kim đồng hồ) với tích phân 2 lớp trên miền $D$ bên trong.\n- **Toán tử Curl & Div:** $\\mathrm{curl}\\,\\mathbf{F} = \\nabla \\times \\mathbf{F}$ (là **vector**, đo độ xoáy), $\\mathrm{div}\\,\\mathbf{F} = \\nabla \\cdot \\mathbf{F}$ (là **vô hướng**, đo nguồn phát/hút). Luôn có $\\mathrm{div}(\\mathrm{curl}\\,\\mathbf{F}) = 0$ và $\\mathrm{curl}(\\nabla f) = \\mathbf{0}$.\n- **Định lý Stokes (3D):** Tổng quát hóa Green lên mặt cong $S$ có biên kín $C$.\n- **Định lý Gauss–Ostrogradsky (Divergence):** Biến tích phân thông lượng qua mặt kín $\\partial E$ (pháp tuyến hướng **ra ngoài**) thành tích phân 3 lớp của $\\mathrm{div}\\,\\mathbf{F}$ trên khối $E$.\n\n### 2. Bảng Công Thức EOS Chuẩn KaTeX\n| Định lý / Toán tử | Công thức chuẩn | Lưu ý & Bẫy thi EOS |\n| --- | --- | --- |\n| Tích phân đường loại 1 & 2 | $\\int_C f\\,ds = \\int_a^b f(\\mathbf{r}(t))|\\mathbf{r}'(t)|\\,dt$; $\\int_C \\mathbf{F}\\cdot d\\mathbf{r} = \\int_a^b \\mathbf{F}(\\mathbf{r}(t))\\cdot\\mathbf{r}'(t)\\,dt$ | Đổi hướng $C$: loại 1 giữ nguyên, loại 2 **đổi dấu** |\n| Định lý Green | $\\oint_C P\\,dx + Q\\,dy = \\iint_D \\left(\\frac{\\partial Q}{\\partial x} - \\frac{\\partial P}{\\partial y}\\right)dA$ | $C$ phải kín & **ngược chiều kim đồng hồ** (nếu cùng chiều thì thêm dấu trừ!) |\n| Toán tử Div & Curl | $\\mathrm{div}\\,\\mathbf{F} = P_x + Q_y + R_z$; $\\mathrm{curl}\\,\\mathbf{F} = \\langle R_y-Q_z,\\; P_z-R_x,\\; Q_x-P_y\\rangle$ | $\\mathrm{div}$ ra **số**, $\\mathrm{curl}$ ra **vector** |\n| Định lý Stokes | $\\oint_C \\mathbf{F}\\cdot d\\mathbf{r} = \\iint_S (\\mathrm{curl}\\,\\mathbf{F})\\cdot d\\mathbf{S}$ | Quy tắc bàn tay phải cho hướng $C$ và pháp tuyến $\\mathbf{n}$ |\n| Định lý Gauss–Ostrogradsky | $\\iint_{\\partial E} \\mathbf{F}\\cdot d\\mathbf{S} = \\iiint_E \\mathrm{div}\\,\\mathbf{F}\\,dV$ | Mặt $\\partial E$ phải **kín** và pháp tuyến hướng **ra ngoài** |",
+          "questions": [
+            {
+              "text": "**C5-Q1:** Dùng Định lý Green tính $I = \\oint_C (y\\,dx + 4x\\,dy)$ với $C$ là đường tròn $x^2 + y^2 = 9$ định hướng ngược chiều kim đồng hồ.",
+              "solution": "**Lời giải:**\n$P = y \\Rightarrow P_y = 1$; $Q = 4x \\Rightarrow Q_x = 4$.\n$I = \\iint_{x^2+y^2\\le 9} (4 - 1)\\,dA = 3 \\cdot \\mathrm{Area}(D) = 3 \\cdot (\\pi \\cdot 3^2) = 27\\pi$."
+            },
+            {
+              "text": "**C5-Q2:** Dùng Định lý Gauss–Ostrogradsky tính thông lượng của $\\mathbf{F} = \\langle 2x, 3y, 4z \\rangle$ hướng ra ngoài qua mặt cầu $x^2 + y^2 + z^2 = 1$.",
+              "solution": "**Lời giải:**\n$\\mathrm{div}\\,\\mathbf{F} = 2 + 3 + 4 = 9$.\nThông lượng $= \\iiint_E 9\\,dV = 9 \\cdot \\frac{4}{3}\\pi (1)^3 = 12\\pi$."
+            }
+          ],
+          "noted": false
+        },
+        {
+          "title": "Chương 6: Phương trình Vi phân Cấp 2 & Chuỗi Lũy thừa",
+          "fileName": "Calculus2-chapter6p1..6p3-2026.pdf",
+          "rawMarkdown": "## Chương 6: Phương trình Vi phân Tuyến tính Cấp 2 (UET Calculus 2)\nGồm 3 phần slide (`chapter6p1` đến `chapter6p3`): PTVP tuyến tính cấp 2 thuần nhất & không thuần nhất, Ứng dụng Dao động lò xo & Mạch điện RLC, Phương pháp tìm nghiệm dạng chuỗi lũy thừa.",
+          "summary": "### 1. Tóm Tắt Trọng Tâm & Định Nghĩa Cốt Lõi\n- **PTVP tuyến tính cấp 2 thuần nhất hệ số hằng:** $ay'' + by' + cy = 0$. Lập phương trình đặc trưng $ar^2 + br + c = 0$ với $\\Delta = b^2 - 4ac$:\n  - $\\Delta > 0$ (2 nghiệm thực phân biệt $r_1, r_2$): $y_c = C_1 e^{r_1 x} + C_2 e^{r_2 x}$.\n  - $\\Delta = 0$ (nghiệm kép $r$): $y_c = (C_1 + C_2 x)e^{rx}$.\n  - $\\Delta < 0$ (nghiệm phức $\\alpha \\pm \\beta i$): $y_c = e^{\\alpha x}(C_1\\cos\\beta x + C_2\\sin\\beta x)$.\n- **PTVP không thuần nhất:** $y = y_c + y_p$. Dùng **Hệ số bất định** (khi $G(x)$ là đa thức, $e^{kx}$, $\\sin/\\cos$) — nếu $y_p$ thử trùng nghiệm với $y_c$ thì nhân thêm $x$ (hoặc $x^2$). Với $G(x)$ tổng quát (như $\\tan x, \\sec x, \\ln x$), dùng **Biến thiên hằng số** (Wronskian).\n- **Ứng dụng Dao động lò xo & Mạch RLC:** $my'' + cy' + ky = F(t)$ (tương đương $Lq'' + Rq' + \\frac{1}{C}q = E(t)$):\n  - $c^2 - 4mk > 0$: Tắt dần quá hạn (Overdamped).\n  - $c^2 - 4mk = 0$: Tắt dần tới hạn (Critically damped).\n  - $c^2 - 4mk < 0$: Tắt dần dưới hạn (Underdamped — dao động tắt dần).\n  - Tần số tự nhiên không cản: $\\omega_0 = \\sqrt{k/m}$ (mạch LC: $\\omega_0 = \\frac{1}{\\sqrt{LC}}$). Khi ngoại lực $F_0\\cos(\\omega t)$ có $\\omega = \\omega_0$ (với $c=0$) xảy ra **cộng hưởng thuần túy**.\n- **Nghiệm chuỗi lũy thừa:** Đặt $y = \\sum_{n=0}^{\\infty} c_n x^n$, lấy $y' = \\sum_{n=1}^{\\infty} n c_n x^{n-1}$, $y'' = \\sum_{n=2}^{\\infty} n(n-1)c_n x^{n-2}$, dời chỉ số về cùng $x^k$ để tìm **hệ thức truy hồi** cho $c_{n+2}$.\n\n### 2. Bảng Công Thức EOS Chuẩn KaTeX\n| Chủ đề | Công thức chuẩn | Lưu ý & Bẫy thi EOS |\n| --- | --- | --- |\n| Phương trình đặc trưng | $ar^2 + br + c = 0$, $\\Delta = b^2 - 4ac$ | Nghiệm kép PHẢI có thêm $x$: $(C_1 + C_2 x)e^{rx}$ |\n| Định thức Wronskian | $W(y_1, y_2) = \\begin{vmatrix}y_1 & y_2\\\\y_1' & y_2'\\end{vmatrix} = y_1 y_2' - y_2 y_1'$ | $W \\neq 0 \\iff y_1, y_2$ độc lập tuyến tính |\n| Biến thiên hằng số | $u_1' = -\\frac{y_2 G(x)}{a W}$, $u_2' = \\frac{y_1 G(x)}{a W}$ | Đừng quên chia cho hệ số đầu $a$ (đưa về $y'' + py' + qy = g(x)$)! |\n| Phân loại tắt dần lò xo / RLC | Xét $\\Delta = c^2 - 4mk$ (hoặc $R^2 - \\frac{4L}{C}$) | $>0$: Quá hạn; $=0$: Tới hạn; $<0$: Dưới hạn |\n| Đạo hàm chuỗi lũy thừa | $y'' = \\sum_{n=0}^{\\infty} (n+2)(n+1)c_{n+2}x^n$ | Thường $c_0 = y(0)$ và $c_1 = y'(0)$ |",
+          "questions": [
+            {
+              "text": "**C6-Q1:** Giải phương trình vi phân $y'' - 4y' + 13y = 0$.",
+              "solution": "**Lời giải:**\nPT đặc trưng: $r^2 - 4r + 13 = 0 \\Rightarrow r = 2 \\pm 3i$.\nNghiệm tổng quát: $y(x) = e^{2x}(C_1\\cos 3x + C_2\\sin 3x)$."
+            },
+            {
+              "text": "**C6-Q2:** Hệ lò xo có $m = 1\\text{ kg}, c = 6\\text{ N}\\cdot\\text{s/m}, k = 9\\text{ N/m}$. Hệ thuộc chế độ tắt dần nào?",
+              "solution": "**Lời giải:**\n$\\Delta = c^2 - 4mk = 6^2 - 4(1)(9) = 36 - 36 = 0 \\Rightarrow$ **Tắt dần tới hạn (Critically damped)**."
+            }
+          ],
+          "noted": false
+        },
+        {
+          "title": "Tổng hợp: Sổ tay Công thức & Cây Quyết định Giải tích 2 (C1–C6)",
+          "fileName": "GT2_TongHop_C1_C6.md",
+          "rawMarkdown": "## Tổng hợp Sổ tay Công thức Giải tích 2 (Chương 1 – Chương 6)\nTài liệu tổng ôn nhanh trước kỳ thi cuối kỳ EOS môn Giải tích 2 (VNU-UET).",
+          "summary": "### 1. Bảng Tổng Hợp Đại Định Lý Giải Tích 2 (C1–C6)\n| Chương | Công thức / Định lý cốt lõi | Khi nào sử dụng? |\n| --- | --- | --- |\n| C1 · Không gian $\\mathbb{R}^3$ | $d(M,(P)) = \\frac{|Ax_0+By_0+Cz_0+D|}{\\sqrt{A^2+B^2+C^2}}$, $V = |\\mathbf{a}\\cdot(\\mathbf{b}\\times\\mathbf{c})|$ | Khoảng cách, góc, mặt phẳng, thể tích hình hộp |\n| C2 · Hàm Vector | $\\kappa(t) = \\frac{|\\mathbf{r}'\\times\\mathbf{r}''|}{|\\mathbf{r}'|^3}$, $L = \\int_a^b |\\mathbf{r}'(t)|\\,dt$ | Đường cong 3D, độ dài cung, độ cong, gia tốc $a_T, a_N$ |\n| C3 · Đạo hàm & Cực trị | $D_{\\mathbf{u}}f = \\nabla f\\cdot\\mathbf{u}$, $D = f_{xx}f_{yy}-f_{xy}^2$, $\\nabla f = \\lambda\\nabla g$ | Xấp xỉ tuyến tính, hướng tăng nhanh nhất, cực trị tự do/ràng buộc |\n| C4 · Tích phân bội | Cực: $r\\,dr\\,d\\theta$; Trụ: $r\\,dz\\,dr\\,d\\theta$; Cầu: $\\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta$ | Miền tròn $\\to$ Cực; Hình trụ/nón $\\to$ Trụ; Hình cầu $\\to$ Cầu |\n| C5 · Giải tích Vector | Green ($2D$), Stokes ($3D$ mặt hở), Gauss–Ostrogradsky ($3D$ mặt kín) | Đường kín 2D $\\to$ Green; Thông lượng mặt kín $\\to$ Gauss; $\\mathbf{F}=\\nabla f \\to f(B)-f(A)$ |\n| C6 · PTVP cấp 2 | $ar^2+br+c=0$, $y = y_c + y_p$, $\\Delta = c^2 - 4mk$ | PTVP hệ số hằng, dao động lò xo/RLC, nghiệm chuỗi lũy thừa |\n\n### 2. Cây Quyết Định Nhanh Chọn Định Lý Tích Phân Đường & Mặt (Chương 5)\n1. **Đề cho Tích phân đường $\\int_C \\mathbf{F}\\cdot d\\mathbf{r}$:**\n   - Kiểm tra trước: $\\mathbf{F}$ có **bảo toàn** không ($P_y=Q_x$ ở 2D hoặc $\\mathrm{curl}\\,\\mathbf{F}=\\mathbf{0}$ ở 3D)? Nếu **CÓ**: tìm hàm thế $f$ rồi tính $f(B) - f(A)$ (nếu $C$ kín $\\Rightarrow = 0$ ngay!).\n   - Nếu không bảo toàn và $C$ **kín trong 2D** $\\Rightarrow$ dùng **Định lý Green**.\n   - Nếu không bảo toàn và $C$ **kín trong 3D** $\\Rightarrow$ dùng **Định lý Stokes**.\n2. **Đề cho Thông lượng $\\iint_S \\mathbf{F}\\cdot d\\mathbf{S}$:**\n   - Nếu $S$ là **mặt kín** bao quanh khối $E$ $\\Rightarrow$ dùng **Định lý Gauss–Ostrogradsky** ($\\iiint_E \\mathrm{div}\\,\\mathbf{F}\\,dV$).\n   - Nếu $S$ là mặt hở $z = g(x,y)$ $\\Rightarrow$ dùng công thức trực tiếp $\\iint_D (-P g_x - Q g_y + R)\\,dA$ (hướng lên trên).",
+          "questions": [],
+          "noted": false
+        }
+      ]
+    },
+    {
       "id": "signals",
       "name": "Tín hiệu & Hệ thống",
-      "weeks": []
+      "weeks": [
+        {
+          "title": "Chương 1: Tín hiệu & Các phép toán trên Tín hiệu",
+          "fileName": "SS_Slide0.pdf, SS_Slide1.pdf",
+          "rawMarkdown": "## Chương 1: Tín hiệu (FET-UET-VNU)\nBám sát slide `SS_Slide0.pdf` và `SS_Slide1.pdf`: Định nghĩa tín hiệu, phân loại (năng lượng/công suất, tuần hoàn, chẵn/lẻ), các tín hiệu cơ bản ($\\delta, u, r, e^{j\\omega t}$), và các phép biến đổi biến độc lập.",
+          "summary": "### 1. Tóm Tắt Trọng Tâm & Định Nghĩa Cốt Lõi\n- **Phân loại tín hiệu:** Liên tục $x(t)$ vs Rời rạc $x[n]$; Tuần hoàn ($x(t+T)=x(t)$, chu kỳ cơ bản $T_0$) vs Không tuần hoàn; Chẵn ($x(-t)=x(t)$) vs Lẻ ($x(-t)=-x(t)$).\n- **Năng lượng & Công suất:**\n  - Tín hiệu **năng lượng**: $0 < E < \\infty$ và $P = 0$ (ví dụ xung hữu hạn, $e^{-at}u(t)$ với $a>0$).\n  - Tín hiệu **công suất**: $E = \\infty$ và $0 < P < \\infty$ (ví dụ tín hiệu tuần hoàn $A\\cos(\\omega_0 t)$, hàm bậc $u(t)$).\n- **Tín hiệu cơ bản:** Xung đơn vị $\\delta(t)$ / $\\delta[n]$ (tính chất chọn lọc $\\int x(t)\\delta(t-t_0)\\,dt = x(t_0)$), Bậc đơn vị $u(t)$ / $u[n]$, Hàm mũ phức $e^{j\\omega_0 t}$.\n- **Phép toán biến độc lập $x(at - b)$:** Luôn thực hiện **Dịch thời gian** trước ($t \\to t - b$) rồi mới **Co giãn / Đảo** ($t \\to at$), HOẶC viết $x(a(t - b/a))$ để co giãn trước rồi dịch $b/a$.\n\n### 2. Bảng Công Thức EOS Chuẩn KaTeX\n| Khái niệm | Công thức chuẩn | Lưu ý & Bẫy thi EOS |\n| --- | --- | --- |\n| Năng lượng tín hiệu $E$ | $E = \\int_{-\\infty}^{\\infty} |x(t)|^2\\,dt$; rời rạc $E = \\sum_{n=-\\infty}^{\\infty} |x[n]|^2$ | Luôn lấy bình phương mô-đun $|x|^2$ |\n| Công suất trung bình $P$ | $P = \\lim_{T\\to\\infty}\\frac{1}{2T}\\int_{-T}^T |x(t)|^2\\,dt$; với $A\\cos(\\omega_0 t+\\phi)$: $P = \\frac{A^2}{2}$ | Công suất của $A e^{j\\omega_0 t}$ là $A^2$, còn $A\\cos(\\omega_0 t)$ là $\\frac{A^2}{2}$! |\n| Phân tích Chẵn & Lẻ | $x_e(t) = \\frac{x(t)+x(-t)}{2}$, $x_o(t) = \\frac{x(t)-x(-t)}{2}$ | $x(t) = x_e(t) + x_o(t)$ |\n| Tính tuần hoàn rời rạc | $x[n] = \\cos(\\Omega_0 n)$ tuần hoàn $\\iff \\frac{\\Omega_0}{2\\pi} = \\frac{m}{N} \\in \\mathbb{Q}$ | **Bẫy cực gắt:** $\\cos(2n)$ KHÔNG tuần hoàn vì $\\frac{2}{2\\pi}=\\frac{1}{\\pi}\\notin\\mathbb{Q}$! |\n| Tính chất chọn lọc của $\\delta$ | $\\int_{-\\infty}^{\\infty} x(t)\\delta(t - t_0)\\,dt = x(t_0)$; $x(t)\\delta(t-t_0)=x(t_0)\\delta(t-t_0)$ | Nhớ co giãn: $\\delta(at) = \\frac{1}{|a|}\\delta(t)$ |",
+          "questions": [
+            {
+              "text": "**C1-Q1:** Tính năng lượng của tín hiệu $x(t) = 4e^{-2t}u(t)$ và công suất trung bình của tín hiệu $y(t) = 6\\cos(10\\pi t + \\frac{\\pi}{3})$.",
+              "solution": "**Lời giải:**\n- $E_x = \\int_0^{\\infty} 16e^{-4t}\\,dt = \\frac{16}{4} = 4$ (tín hiệu năng lượng, $P_x = 0$).\n- $P_y = \\frac{A^2}{2} = \\frac{6^2}{2} = 18$ (tín hiệu công suất, $E_y = \\infty$)."
+            },
+            {
+              "text": "**C1-Q2:** Tín hiệu rời rạc $x[n] = \\cos\\left(\\frac{3\\pi}{5}n\\right)$ có tuần hoàn không? Nếu có, tìm chu kỳ cơ bản $N_0$.",
+              "solution": "**Lời giải:**\n$\\frac{\\Omega_0}{2\\pi} = \\frac{3\\pi/5}{2\\pi} = \\frac{3}{10} \\in \\mathbb{Q}$ (tối giản) $\\Rightarrow$ Có tuần hoàn với chu kỳ cơ bản $N_0 = 10$."
+            }
+          ],
+          "noted": false
+        },
+        {
+          "title": "Chương 2: Hệ thống & Các tính chất của Hệ thống",
+          "fileName": "2Slide_2_SS.pdf",
+          "rawMarkdown": "## Chương 2: Hệ thống (FET-UET-VNU)\nBám sát slide `2Slide_2_SS.pdf` (47 trang): Khái niệm hệ thống, kết nối nối tiếp/song song/hồi tiếp, và 6 tính chất cơ bản của hệ thống.",
+          "summary": "### 1. Tóm Tắt Trọng Tâm & Định Nghĩa Cốt Lõi\n- **Không nhớ (Memoryless / Tĩnh):** Ngõ ra $y(t_0)$ chỉ phụ thuộc ngõ vào tại **đúng thời điểm** $t_0$ (không có dịch $t-1$, $t+1$, không có tích phân/đạo hàm).\n- **Nhân quả (Causal):** Ngõ ra $y(t_0)$ chỉ phụ thuộc ngõ vào ở hiện tại và quá khứ ($t \\le t_0$), không phụ thuộc tương lai ($x(t+1)$ hay $x(2t)$ với $t>0$ đều **không nhân quả**).\n- **Ổn định BIBO:** Mọi ngõ vào bị chặn ($|x(t)| \\le B_x < \\infty$) đều cho ngõ ra bị chặn ($|y(t)| \\le B_y < \\infty$).\n- **Bất biến theo thời gian (Time-Invariant):** Dịch ngõ vào $x(t - t_0)$ tạo ra đúng ngõ ra dịch $y(t - t_0)$. Các hệ có hệ số biến thiên theo $t$ (như $y(t)=t\\cdot x(t)$) hoặc co giãn thời gian ($y(t)=x(2t)$) đều **BIẾN THIÊN theo thời gian**!\n- **Tuyến tính (Linear):** Thỏa mãn nguyên lý xếp chồng: $\\mathcal{T}\\{a x_1 + b x_2\\} = a y_1 + b y_2$. Lưu ý **Zero-in $\\to$ Zero-out**: nếu $x(t)\\equiv 0$ mà $y(t)\\neq 0$ (ví dụ $y(t)=2x(t)+3$) thì chắc chắn **PHI TUYẾN**!\n\n### 2. Bảng Công Thức EOS Chuẩn KaTeX\n| Tính chất | Điều kiện kiểm tra | Ví dụ Bẫy thi EOS |\n| --- | --- | --- |\n| Tuyến tính (Linear) | $\\mathcal{T}\\{ax_1+bx_2\\} = a\\mathcal{T}\\{x_1\\}+b\\mathcal{T}\\{x_2\\}$ | $y(t) = 3x(t) + 5$ là **PHI TUYẾN** (vì $x=0 \\Rightarrow y=5\\neq 0$)! |\n| Bất biến thời gian (TI) | $x_1(t)=x(t-t_0) \\Rightarrow y_1(t)=y(t-t_0)$ | $y(t) = x(2t)$ và $y(t) = t\\,x(t)$ đều **KHÔNG bất biến**! |\n| Nhân quả (Causal) | $y(t_0)$ chỉ phụ thuộc $x(\\tau)$ với $\\tau \\le t_0$ | $y(t)=x(-t)$ **KHÔNG nhân quả** (tại $t=-1$, cần $x(1)$ ở tương lai!) |\n| Không nhớ (Memoryless) | $y(t_0)$ chỉ phụ thuộc $x(t_0)$ | $y[n] = (x[n])^2$ không nhớ; $y[n]=x[n]-x[n-1]$ **có nhớ** |\n| Ổn định BIBO | $|x|\\le M \\Rightarrow |y|\\le K < \\infty$ | $y(t)=e^{x(t)}$ ổn định BIBO; $y(t)=\\int_{-\\infty}^t x(\\tau)\\,d\\tau$ **KHÔNG ổn định** (với $x=u(t)$) |",
+          "questions": [
+            {
+              "text": "**C2-Q1:** Xét hệ thống $y(t) = t\\cdot x(t)$. Hệ thống có tuyến tính, bất biến thời gian, nhân quả, không nhớ và ổn định BIBO không?",
+              "solution": "**Lời giải:**\n- **Tuyến tính:** Có.\n- **Không nhớ & Nhân quả:** Có (chỉ phụ thuộc $x(t)$ tại đúng $t$).\n- **Bất biến thời gian:** KHÔNG (hệ số $t$ thay đổi theo thời gian).\n- **Ổn định BIBO:** KHÔNG (với $x(t)=1$ bị chặn thì $y(t)=t \\to \\infty$)."
+            }
+          ],
+          "noted": false
+        },
+        {
+          "title": "Chương 3: Hệ thống TTBB (LTI) Thời gian Rời rạc",
+          "fileName": "3Slide_3_VI_Full.pdf",
+          "rawMarkdown": "## Chương 3: Hệ thống LTI Rời rạc (FET-UET-VNU)\nBám sát slide `3Slide_3_VI_Full.pdf` (61 trang): Đáp ứng xung $h[n]$, Tổng chập rời rạc, Phân tích tính chất hệ LTI từ $h[n]$, Phương trình sai phân.",
+          "summary": "### 1. Tóm Tắt Trọng Tâm & Định Nghĩa Cốt Lõi\n- **Đáp ứng xung $h[n]$:** Là ngõ ra khi ngõ vào là xung đơn vị $\\delta[n]$. Biết $h[n]$ là biết **hoàn toàn** hệ thống LTI rời rạc!\n- **Tổng chập (Discrete Convolution):** $y[n] = x[n] * h[n] = \\sum_{k=-\\infty}^{\\infty} x[k]h[n - k]$.\n- **Tính chất đại số của chập:** Giao hoán ($x*h=h*x$), Kết hợp (mắc nối tiếp: $h_{\\text{eq}} = h_1 * h_2$), Phân phối (mắc song song: $h_{\\text{eq}} = h_1 + h_2$), và $x[n] * \\delta[n - n_0] = x[n - n_0]$.\n- **Đọc tính chất hệ LTI trực tiếp từ $h[n]$:**\n  - Không nhớ $\\iff h[n] = 0$ với mọi $n \\neq 0$ (tức $h[n] = c\\delta[n]$).\n  - Nhân quả $\\iff h[n] = 0$ với mọi $n < 0$.\n  - Ổn định BIBO $\\iff \\sum_{n=-\\infty}^{\\infty} |h[n]| < \\infty$.\n\n### 2. Bảng Công Thức EOS Chuẩn KaTeX\n| Phép toán / Tính chất | Công thức chuẩn | Lưu ý & Bẫy thi EOS |\n| --- | --- | --- |\n| Tổng chập rời rạc | $y[n] = \\sum_{k=-\\infty}^{\\infty} x[k]h[n-k]$ | Nếu $x[n]$ dài $L_x$, $h[n]$ dài $L_h$ thì $y[n]$ dài **$L_x + L_h - 1$**! |\n| Đáp ứng bậc đơn vị $s[n]$ | $s[n] = u[n]*h[n] = \\sum_{k=-\\infty}^n h[k] \\iff h[n] = s[n] - s[n-1]$ | Rất hay hỏi tìm $h[n]$ khi biết $s[n]$ |\n| Mắc nối tiếp & Song song | Nối tiếp: $h_{\\text{eq}} = h_1 * h_2$; Song song: $h_{\\text{eq}} = h_1 + h_2$ | Nối tiếp là **chập**, KHÔNG phải nhân! |\n| Điều kiện BIBO rời rạc | $\\sum_{n=-\\infty}^{\\infty} |h[n]| < \\infty$ | Với $h[n] = a^n u[n]$: ổn định $\\iff |a| < 1$ |",
+          "questions": [
+            {
+              "text": "**C3-Q1:** Cho $x[n] = \\{1, 2, 3\\}$ ($n=0,1,2$) và $h[n] = \\{2, -1\\}$ ($n=0,1$). Tính toàn bộ chuỗi $y[n] = x[n] * h[n]$.",
+              "solution": "**Lời giải:**\nĐộ dài $y[n]$ là $3 + 2 - 1 = 4$ ($n=0,1,2,3$):\n$y[0]=2$, $y[1]=1(-1)+2(2)=3$, $y[2]=2(-1)+3(2)=4$, $y[3]=3(-1)=-3$. Vậy $y[n]=\\{2, 3, 4, -3\\}$."
+            }
+          ],
+          "noted": false
+        },
+        {
+          "title": "Chương 4: Hệ thống TTBB (LTI) Thời gian Liên tục",
+          "fileName": "4_Slide4_VI.pdf",
+          "rawMarkdown": "## Chương 4: Hệ thống LTI Liên tục (FET-UET-VNU)\nBám sát slide `4_Slide4_VI.pdf` (43 trang): Đáp ứng xung $h(t)$, Tích chập liên tục, Phân tích tính chất hệ LTI liên tục, và Hệ thống TTBB qua phương trình vi phân.",
+          "summary": "### 1. Tóm Tắt Trọng Tâm & Định Nghĩa Cốt Lõi\n- **Tích chập liên tục (Convolution Integral):** $y(t) = x(t) * h(t) = \\int_{-\\infty}^{\\infty} x(\\tau)h(t - \\tau)\\,d\\tau$.\n- **4 bước tính tích chập bằng đồ thị:** (1) Đổi biến $t\\to\\tau$; (2) Lật $h(\\tau) \\to h(-\\tau)$ và dịch sang $t$ thành $h(t-\\tau)$; (3) Nhân và tích phân miền giao theo từng khoảng giá trị của $t$; (4) Kiểm tra tính liên tục tại các điểm nối.\n- **Tính chất hệ LTI liên tục từ $h(t)$:**\n  - Không nhớ $\\iff h(t) = c\\delta(t)$.\n  - Nhân quả $\\iff h(t) = 0$ với mọi $t < 0$.\n  - Ổn định BIBO $\\iff \\int_{-\\infty}^{\\infty} |h(t)|\\,dt < \\infty$.\n  - Đáp ứng bậc: $s(t) = \\int_{-\\infty}^t h(\\tau)\\,d\\tau \\iff h(t) = \\frac{ds(t)}{dt}$.\n- **Hệ LTI qua PTVP hệ số hằng:** $\\sum_{k=0}^N a_k \\frac{d^k y}{dt^k} = \\sum_{k=0}^M b_k \\frac{d^k x}{dt^k}$ (nghiệm tổng $y = y_h + y_p$; điều kiện đầu bằng $0$ để hệ LTI nhân quả).\n\n### 2. Bảng Công Thức EOS Chuẩn KaTeX\n| Phép toán / Tính chất | Công thức chuẩn | Lưu ý & Bẫy thi EOS |\n| --- | --- | --- |\n| Tích chập với xung dịch | $x(t) * \\delta(t - t_0) = x(t - t_0)$ | Tính chất cực mạnh giúp rút gọn biểu thức chập |\n| Tích chập 2 hàm mũ nhân quả | $e^{-at}u(t) * e^{-bt}u(t) = \\frac{e^{-at} - e^{-bt}}{b - a}u(t)$ ($a\\neq b$) | Nếu $a = b$: kết quả là **$t e^{-at} u(t)$**! |\n| Tích chập 2 xung vuông bằng nhau | $\\mathrm{rect}(t/T) * \\mathrm{rect}(t/T) = T\\cdot\\mathrm{tri}(t/T)$ | Chập 2 hình chữ nhật giống nhau ra **hình tam giác** bề rộng $2T$ |\n| Điều kiện BIBO liên tục | $\\int_{-\\infty}^{\\infty} |h(t)|\\,dt < \\infty$ | Với $h(t)=e^{-at}u(t)$: ổn định $\\iff \\mathrm{Re}(a) > 0$ |",
+          "questions": [
+            {
+              "text": "**C4-Q1:** Tính tích chập $y(t) = e^{-2t}u(t) * u(t)$ với $t \\ge 0$.",
+              "solution": "**Lời giải:**\nVới $t \\ge 0$: $y(t) = \\int_0^t e^{-2\\tau}\\,d\\tau = \\left[-\\frac{1}{2}e^{-2\\tau}\\right]_0^t = \\frac{1 - e^{-2t}}{2}u(t)$."
+            }
+          ],
+          "noted": false
+        },
+        {
+          "title": "Chương 5: Phân tích Fourier & Đáp ứng Tần số",
+          "fileName": "Slide_5_Fourier_p1..p3.pdf",
+          "rawMarkdown": "## Chương 5: Phân tích Fourier & Đáp ứng Tần số (FET-UET-VNU)\nGồm 3 phần slide (`Slide_5_Fourier_p1`, `p2`, `p3`): Chuỗi Fourier tín hiệu tuần hoàn, Biến đổi Fourier tín hiệu không tuần hoàn, Phổ tín hiệu, Tính chất FT, Đáp ứng tần số $H(j\\omega)$ và Bộ lọc.",
+          "summary": "### 1. Tóm Tắt Trọng Tâm & Định Nghĩa Cốt Lõi\n- **Chuỗi Fourier (FS — tín hiệu tuần hoàn chu kỳ $T$, $\\omega_0 = \\frac{2\\pi}{T}$):** Biểu diễn $x(t)$ thành tổng rời rạc các hài $a_k e^{jk\\omega_0 t}$ (phổ vạch rời rạc).\n- **Biến đổi Fourier (FT — tín hiệu không tuần hoàn):** $X(j\\omega) = \\int_{-\\infty}^{\\infty} x(t)e^{-j\\omega t}\\,dt$ (phổ liên tục).\n- **Đáp ứng tần số $H(j\\omega)$:** Biến đổi Fourier của $h(t)$. Phép tích chập miền thời gian biến thành **phép nhân** miền tần số: $Y(j\\omega) = X(j\\omega)H(j\\omega)$.\n- **Tính chất riêng của hàm mũ phức:** Khi đưa $e^{j\\omega_0 t}$ qua hệ LTI, ngõ ra là $H(j\\omega_0)e^{j\\omega_0 t}$. Với $A\\cos(\\omega_0 t + \\phi)$, ngõ ra là $A|H(j\\omega_0)|\\cos(\\omega_0 t + \\phi + \\angle H(j\\omega_0))$.\n- **Định lý Lấy mẫu Nyquist–Shannon:** Tín hiệu băng thông hữu hạn $f_{\\max}$ khôi phục chính xác không chồng phổ (aliasing) khi $f_s > 2 f_{\\max}$.\n\n### 2. Bảng Công Thức EOS Chuẩn KaTeX\n| Cặp / Tính chất Fourier | Miền thời gian $x(t)$ | Miền tần số $X(j\\omega)$ |\n| --- | --- | --- |\n| Hàm mũ 1 phía ($a>0$) | $e^{-at}u(t)$ | $\\frac{1}{a + j\\omega}$ |\n| Xung đơn vị & Hằng số | $\\delta(t)$ ; $1$ | $1$ ; $2\\pi\\delta(\\omega)$ |\n| Dịch thời gian & Điều chế | $x(t - t_0)$ ; $e^{j\\omega_0 t}x(t)$ | $e^{-j\\omega t_0}X(j\\omega)$ ; $X(j(\\omega - \\omega_0))$ |\n| Co giãn thời gian | $x(at)$ ($a\\neq 0$) | $\\frac{1}{|a|}X\\left(\\frac{j\\omega}{a}\\right)$ |\n| Đạo hàm theo thời gian | $\\frac{dx(t)}{dt}$ | $j\\omega X(j\\omega)$ |\n| Tích chập & Phép nhân | $x(t)*h(t)$ ; $x(t)h(t)$ | $X(j\\omega)H(j\\omega)$ ; $\\frac{1}{2\\pi}X(j\\omega)*H(j\\omega)$ |\n| Định lý Parseval | $\\int_{-\\infty}^{\\infty} |x(t)|^2\\,dt$ | $\\frac{1}{2\\pi}\\int_{-\\infty}^{\\infty} |X(j\\omega)|^2\\,d\\omega$ |",
+          "questions": [
+            {
+              "text": "**C5-Q1:** Cho hệ thống LTI có $h(t) = e^{-3t}u(t)$ nhận ngõ vào $x(t) = 10\\cos(4t)$. Tìm đáp ứng xác lập $y(t)$.",
+              "solution": "**Lời giải:**\n$H(j\\omega) = \\frac{1}{3+j\\omega} \\Rightarrow H(j4) = \\frac{1}{3+j4}$.\n$|H(j4)| = \\frac{1}{\\sqrt{3^2+4^2}} = \\frac{1}{5} = 0.2$, $\\angle H(j4) = -\\arctan(4/3)$.\nVậy $y(t) = 2\\cos(4t - \\arctan(4/3))$."
+            }
+          ],
+          "noted": false
+        },
+        {
+          "title": "Chương 6: Biến đổi Z & Phân tích Hệ thống Rời rạc",
+          "fileName": "Slide_6VI_part1..3.pdf",
+          "rawMarkdown": "## Chương 6: Biến đổi Z (FET-UET-VNU)\nGồm 3 phần slide (`Slide_6VI_part1`, `part2`, `part3`): Định nghĩa Biến đổi Z & ROC, Ví dụ tính Z, Các tính chất Biến đổi Z, Biến đổi Z ngược và Phân tích hệ thống rời rạc.",
+          "summary": "### 1. Tóm Tắt Trọng Tâm & Định Nghĩa Cốt Lõi\n- **Biến đổi Z song phương:** $X(z) = \\sum_{n=-\\infty}^{\\infty} x[n]z^{-n}$, kèm theo **Miền hội tụ (ROC)** dạng hình tròn/vành khăn không chứa điểm cực nào.\n- **Vai trò sống còn của ROC:** Hai tín hiệu khác hẳn nhau ($a^n u[n]$ nhân quả và $-a^n u[-n-1]$ phản nhân quả) có **cùng công thức $X(z) = \\frac{1}{1-az^{-1}}$**, chỉ phân biệt nhau nhờ ROC ($|z|>|a|$ vs $|z|<|a|$)!\n- **Hàm truyền hệ thống $H(z) = \\frac{Y(z)}{X(z)}$:** Từ phương trình sai phân $\\sum a_k y[n-k] = \\sum b_k x[n-k]$, thay dịch $n-k$ bằng $z^{-k}$ thu ngay $H(z) = \\frac{\\sum b_k z^{-k}}{\\sum a_k z^{-k}}$.\n- **Nhân quả & Ổn định trên mặt phẳng Z:**\n  - Hệ nhân quả $\\iff$ ROC nằm **bên ngoài** điểm cực xa gốc nhất ($|z| > |p_{\\max}|$) và chứa $z = \\infty$.\n  - Hệ ổn định BIBO $\\iff$ ROC **chứa đường tròn đơn vị $|z| = 1$**.\n  - Hệ **vừa nhân quả vừa ổn định** $\\iff$ mọi điểm cực $p_k$ nằm hoàn toàn **bên trong** đường tròn đơn vị ($|p_k| < 1$).\n\n### 2. Bảng Công Thức EOS Chuẩn KaTeX\n| Cặp / Tính chất Z | Miền thời gian rời rạc $x[n]$ | Miền Z: $X(z)$ & ROC |\n| --- | --- | --- |\n| Xung đơn vị dịch | $\\delta[n - n_0]$ | $z^{-n_0}$, ROC: toàn mặt phẳng (trừ $0$ hoặc $\\infty$) |\n| Hàm mũ nhân quả | $a^n u[n]$ | $\\frac{1}{1 - az^{-1}} = \\frac{z}{z-a}$, ROC: $|z| > |a|$ |\n| Hàm mũ phản nhân quả | $-a^n u[-n-1]$ | $\\frac{1}{1 - az^{-1}}$, ROC: $|z| < |a|$ |\n| Dịch thời gian | $x[n - n_0]$ | $z^{-n_0} X(z)$ |\n| Nhân $z_0^n$ (Co giãn miền Z) | $z_0^n x[n]$ | $X(z/z_0)$, ROC: $|z_0|\\cdot\\text{ROC}$ |\n| Đạo hàm miền Z | $n\\,x[n]$ | $-z\\frac{dX(z)}{dz}$ |\n| Tích chập rời rạc | $x[n] * h[n]$ | $X(z)H(z)$, ROC $\\supseteq \\text{ROC}_x \\cap \\text{ROC}_h$ |",
+          "questions": [
+            {
+              "text": "**C6-Q1:** Tìm hàm truyền $H(z)$ và kiểm tra ổn định BIBO của hệ nhân quả: $y[n] - 0.5y[n-1] = 2x[n] + x[n-1]$.",
+              "solution": "**Lời giải:**\n$H(z) = \\frac{2 + z^{-1}}{1 - 0.5z^{-1}}$. Điểm cực duy nhất $p = 0.5$ thỏa mãn $|p| = 0.5 < 1$ $\\Rightarrow$ Hệ nhân quả **ổn định BIBO** (ROC: $|z| > 0.5$)."
+            }
+          ],
+          "noted": false
+        },
+        {
+          "title": "Chương 7: Biến đổi Laplace & Phân tích Hệ thống Liên tục",
+          "fileName": "Slide_7_laplace_p2.pdf, Slide_7_VI_bdLaplace ngươc.pdf",
+          "rawMarkdown": "## Chương 7: Biến đổi Laplace (FET-UET-VNU)\nBám sát slide `Slide_7_laplace_p2.pdf` và `Slide_7_VI_bdLaplace ngươc.pdf`: Định nghĩa, ROC, Tính chất biến đổi Laplace, Biến đổi Laplace ngược bằng phân tích phân thức, và Phân tích hệ thống liên tục.",
+          "summary": "### 1. Tóm Tắt Trọng Tâm & Định Nghĩa Cốt Lõi\n- **Biến đổi Laplace song phương:** $X(s) = \\int_{-\\infty}^{\\infty} x(t)e^{-st}\\,dt$ với $s = \\sigma + j\\omega$. Miền hội tụ (ROC) luôn là **dải dọc song song trục ảo** không chứa cực nào.\n- **Liên hệ Laplace – Fourier:** Biến đổi Fourier chính là Biến đổi Laplace đánh giá trên trục ảo $s = j\\omega$, **tồn tại khi và chỉ khi ROC của $X(s)$ chứa trục ảo $\\mathrm{Re}(s) = 0$**!\n- **Nhân quả & Ổn định trên mặt phẳng $s$:**\n  - Hệ nhân quả $\\iff$ ROC nằm bên phải cực ngoài cùng bên phải ($\\mathrm{Re}(s) > \\max\\mathrm{Re}(p_k)$).\n  - Hệ ổn định BIBO $\\iff$ ROC **chứa trục ảo $\\mathrm{Re}(s) = 0$**.\n  - Hệ **vừa nhân quả vừa ổn định** $\\iff$ mọi điểm cực nằm ở **nửa trái mặt phẳng phức** ($\\mathrm{Re}(p_k) < 0$).\n- **Định lý Giá trị đầu & Giá trị cuối (hệ nhân quả):** $x(0^+) = \\lim_{s\\to\\infty} sX(s)$; $x(\\infty) = \\lim_{s\\to 0} sX(s)$ (chỉ đúng khi mọi cực của $sX(s)$ có phần thực âm!).\n\n### 2. Bảng Công Thức EOS Chuẩn KaTeX\n| Cặp / Tính chất Laplace | Miền thời gian $x(t)$ | Miền Laplace: $X(s)$ & ROC |\n| --- | --- | --- |\n| Xung & Bậc đơn vị | $\\delta(t)$ ; $u(t)$ | $1$ (toàn mp) ; $\\frac{1}{s}$ ($\\mathrm{Re}(s)>0$) |\n| Hàm mũ 1 phía | $e^{-at}u(t)$ ; $-e^{-at}u(-t)$ | $\\frac{1}{s+a}$ ($\\mathrm{Re}(s)>-a$ vs $\\mathrm{Re}(s)<-a$) |\n| $t^n e^{-at}u(t)$ | $\\frac{t^{n-1}}{(n-1)!}e^{-at}u(t)$ | $\\frac{1}{(s+a)^n}$, ROC: $\\mathrm{Re}(s) > -a$ |\n| Dịch thời gian & Dịch $s$ | $x(t - t_0)$ ; $e^{s_0 t}x(t)$ | $e^{-st_0}X(s)$ ; $X(s - s_0)$ |\n| Đạo hàm thời gian | $\\frac{dx(t)}{dt}$ | $sX(s)$ (song phương) |\n| Tích chập liên tục | $x(t)*h(t)$ | $X(s)H(s)$ |",
+          "questions": [
+            {
+              "text": "**C7-Q1:** Hệ LTI liên tục có hàm truyền $H(s) = \\frac{1}{(s+3)(s-2)}$. Xác định 3 khả năng của ROC và cho biết trường hợp nào hệ ổn định BIBO.",
+              "solution": "**Lời giải:**\nHai cực tại $s=-3$ và $s=2$ chia mặt phẳng thành 3 miền:\n1. $\\mathrm{Re}(s) > 2$: Nhân quả, KHÔNG ổn định.\n2. $-3 < \\mathrm{Re}(s) < 2$: Hai phía (không nhân quả), **ỔN ĐỊNH BIBO** (vì chứa trục ảo $\\mathrm{Re}(s)=0$).\n3. $\\mathrm{Re}(s) < -3$: Phản nhân quả, KHÔNG ổn định."
+            }
+          ],
+          "noted": false
+        },
+        {
+          "title": "Tổng hợp: Sổ tay Công thức & Cây Quyết định THHT (C1–C7)",
+          "fileName": "THHT_TongHop_C1_C7.md",
+          "rawMarkdown": "## Tổng hợp Sổ tay Công thức Tín hiệu & Hệ thống (Chương 1 – Chương 7)\nTài liệu tổng ôn nhanh cho kỳ thi cuối kỳ EOS môn Tín hiệu & Hệ thống (FET-UET-VNU).",
+          "summary": "### 1. Bảng So Sánh 3 Phép Biến Đổi Lớn (Fourier – Laplace – Z)\n| Tiêu chí | Biến đổi Fourier (CTFT) | Biến đổi Laplace ($s$) | Biến đổi Z ($z$) |\n| --- | --- | --- | --- |\n| Miền áp dụng | Tín hiệu liên tục (ổn định) | Tín hiệu liên tục tổng quát | Tín hiệu rời rạc tổng quát |\n| Biến đổi | $X(j\\omega)=\\int x(t)e^{-j\\omega t}dt$ | $X(s)=\\int x(t)e^{-st}dt$ | $X(z)=\\sum x[n]z^{-n}$ |\n| Hình dạng ROC | Trên trục ảo $\\mathrm{Re}(s)=0$ | Dải dọc $\\sigma_1 < \\mathrm{Re}(s) < \\sigma_2$ | Vành khăn $R_1 < |z| < R_2$ |\n| Điều kiện Ổn định BIBO | $H(j\\omega)$ tồn tại hữu hạn | ROC chứa trục ảo $\\mathrm{Re}(s)=0$ | ROC chứa đường tròn đơn vị $|z|=1$ |\n| Điều kiện Nhân quả + Ổn định | $h(t)=0\\;(t<0)$ & $\\int|h|<\\infty$ | Mọi cực thỏa $\\mathrm{Re}(p_k) < 0$ | Mọi cực thỏa $|p_k| < 1$ |",
+          "questions": [],
+          "noted": false
+        }
+      ]
     }
   ],
   "activeSubjectId": "probstats",
-  "activeWeekIndex": 4
+  "activeWeekIndex": 0
 }
