@@ -411,6 +411,9 @@
     }
 
     .sub-tabs {
+      position: relative;
+      z-index: 2;
+      isolation: isolate;
       display: flex;
       gap: 8px;
       margin-bottom: 18px;
@@ -421,6 +424,10 @@
     }
 
     .sub-tab {
+      position: relative;
+      z-index: 1;
+      pointer-events: auto;
+      touch-action: manipulation;
       background: transparent;
       border: 1px solid transparent;
       padding: 7px 14px;
@@ -1350,6 +1357,7 @@
 <body>
 
 <!-- Explosive FX Layers -->
+<canvas id="bgFxCanvas" style="position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:0;"></canvas>
 <canvas id="fxCanvas"></canvas>
 <div id="fxOverlayFlash"></div>
 <div id="fxCalloutLayer"></div>
@@ -1362,6 +1370,20 @@
   <div class="toolbar">
     <button id="fxModeBtn" class="fx-toggle-btn on" onclick="toggleFxMode()" title="Bật/tắt hiệu ứng bùng nổ">💥 FX: BÙNG NỔ</button>
     <button id="sfxModeBtn" class="fx-toggle-btn on" onclick="toggleSfxMode()" title="Bật/tắt âm thanh hiệu ứng">🔊 SFX: BẬT</button>
+    <select id="cursorFxSelect" class="quiz-count-select" onchange="setCursorFx(this.value)" title="Đổi hiệu ứng con trỏ chuột Persona">
+      <option value="p5">🎭 Chuột: Persona 5 (Đỏ)</option>
+      <option value="p3">🌙 Chuột: Persona 3 (Xanh)</option>
+      <option value="p4">📺 Chuột: Persona 4 (Vàng)</option>
+      <option value="none">🚫 Chuột: Tắt</option>
+    </select>
+    <button id="trailToggleBtn" class="fx-toggle-btn on" onclick="togglePersonaTrail()" title="Bật/tắt dải đuôi chuột">✨ Đuôi: BẬT</button>
+    <select id="bgFxSelect" class="quiz-count-select" onchange="setBgFx(this.value)" title="Đổi hiệu ứng nền động">
+      <option value="none">🌌 Nền: Tĩnh (Mặc định)</option>
+      <option value="particles">✨ Nền: Hạt bay lơ lửng</option>
+      <option value="constellation">🕸️ Nền: Mạng chòm sao</option>
+      <option value="matrix">💻 Nền: Mưa ma trận số</option>
+      <option value="aurora">🌈 Nền: Cực quang chuyển sắc</option>
+    </select>
     <div class="theme-quick-bar" title="Chọn bảng màu hoặc màu RGB tự do">
       <button class="swatch-pill" data-preset="light" style="background:#f8fafc;" title="Bảng màu Sáng" onclick="applyThemePreset('light')"></button>
       <button class="swatch-pill" data-preset="dark" style="background:#0b1120;" title="Bảng màu Tối" onclick="applyThemePreset('dark')"></button>
@@ -1521,6 +1543,7 @@
         <button class="sub-tab active" data-tab="summary" onclick="switchSubTab('summary')">Tóm tắt &amp; Công thức EOS</button>
         <button class="sub-tab" data-tab="questions" onclick="switchSubTab('questions')">Câu hỏi trong file gốc (<span id="qCount">0</span>)</button>
         <button class="sub-tab" data-tab="weekquiz" onclick="switchSubTab('weekquiz')">🎯 Trắc nghiệm củng cố tuần (<span id="weekQuizCount">0</span>)</button>
+        <button class="sub-tab" data-tab="exercises" onclick="switchSubTab('exercises')">📝 Bài tập (<span id="exCount">0</span>)</button>
         <button class="sub-tab" data-tab="raw" onclick="switchSubTab('raw')">Nội dung bài giảng gốc</button>
         <span id="dedupBadge" class="dedup-banner" style="display:none;" title="Hệ thống đã gộp các bảng công thức & bảng tra cứu thành 1 bảng duy nhất">
           ✓ Đã gộp thành 1 bảng công thức duy nhất
@@ -1539,6 +1562,18 @@
       </div>
 
       <div id="tab-weekquiz" style="display:none;"></div>
+
+      <div id="tab-exercises" style="display:none;">
+        <div class="dropzone" id="exDropzone" onclick="document.getElementById('exFileInput').click()" style="margin-bottom:16px;">
+          <strong>📤 Tải lên tài liệu Bài tập (.pdf, .txt, .json) cho tuần này</strong>
+          <p style="font-size:0.85rem;color:var(--text-muted);margin-top:4px;">
+            Hỗ trợ xem trực tiếp PDF (khung nhúng tương tác), TXT (tự động render Markdown + công thức KaTeX) và JSON (đề bài + lời giải chi tiết).
+          </p>
+          <input type="file" id="exFileInput" accept=".pdf,.txt,.json" multiple style="display:none" onchange="handleExerciseFiles(this.files)" />
+        </div>
+        <div id="exFileTabs" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;"></div>
+        <div id="exViewerArea"></div>
+      </div>
 
       <div id="tab-raw" class="markdown-body" style="display:none;"></div>
     </div>
@@ -2682,6 +2717,7 @@
     document.getElementById('qCount').textContent = questions.length;
     renderQuestions(questions);
     renderWeekQuizTab(week);
+    renderExercisesTab(week);
     switchSubTab(currentSubTab);
   }
 
@@ -2719,6 +2755,8 @@
     document.getElementById('tab-questions').style.display = tab === 'questions' ? 'block' : 'none';
     const wqEl = document.getElementById('tab-weekquiz');
     if (wqEl) wqEl.style.display = tab === 'weekquiz' ? 'block' : 'none';
+    const exEl = document.getElementById('tab-exercises');
+    if (exEl) exEl.style.display = tab === 'exercises' ? 'block' : 'none';
     document.getElementById('tab-raw').style.display = tab === 'raw' ? 'block' : 'none';
     renderKaTeX(document.getElementById('lectureCard'));
   }
@@ -3448,32 +3486,42 @@
     osc.start(now);
     osc.stop(now + duration + 0.02);
   }
+  const SFX_FILES = {
+    click: 'sfx/click.wav',
+    correct: 'sfx/correct.wav',
+    wrong:   'sfx/wrong.wav',
+    fanfare: 'sfx/fanfare.wav',
+    shuffle: 'sfx/shuffle.wav'
+  };
+  const SFX_CACHE = {};
+  Object.entries(SFX_FILES).forEach(([key, src]) => {
+    const audio = new Audio(src);
+    audio.preload = 'auto';
+    SFX_CACHE[key] = audio;
+  });
 
   function playSfx(kind, combo = 1) {
     if (!sfxEnabled) return;
-    try {
-      if (kind === 'correct') {
-        const pitchBoost = Math.min(combo - 1, 6) * 45;
-        playTone(523.25 + pitchBoost, 0.0, 0.14, 'triangle', 0.16);
-        playTone(659.25 + pitchBoost, 0.07, 0.16, 'triangle', 0.16);
-        playTone(783.99 + pitchBoost, 0.14, 0.24, 'sine', 0.18);
-        if (combo >= 3) {
-          playTone(1046.5 + pitchBoost, 0.21, 0.32, 'sine', 0.18);
-        }
-      } else if (kind === 'wrong') {
-        playTone(210, 0.0, 0.18, 'sawtooth', 0.13);
-        playTone(155, 0.14, 0.26, 'sawtooth', 0.14);
-        playTone(110, 0.26, 0.34, 'square', 0.10);
-      } else if (kind === 'fanfare') {
-        [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
-          playTone(f, idx * 0.08, 0.28, 'triangle', 0.15);
-        });
-      } else if (kind === 'shuffle') {
-        playTone(440, 0.0, 0.07, 'sine', 0.08);
-        playTone(620, 0.06, 0.09, 'sine', 0.08);
-      }
-    } catch (e) { /* ignore audio policy errors */ }
+    const baseAudio = SFX_CACHE[kind];
+    if (!baseAudio) return;
+
+    const sound = baseAudio.cloneNode();
+    sound.volume = 0.75;
+    if (kind === 'correct' && combo > 1) {
+      sound.playbackRate = Math.min(1 + (combo - 1) * 0.04, 1.3);
+    }
+    sound.play().catch(() => {});
   }
+  document.addEventListener('pointerdown', (e) => {
+    if (!sfxEnabled) return;
+    // Bỏ qua các nút đáp án trong quiz (vì chúng đã có tiếng correct/wrong riêng)
+    if (e.target.closest('.quiz-opt, .opt-btn, [data-no-click-sfx]')) return;
+
+    const interactive = e.target.closest('button, select, label, [role="button"], .tab, .week-item, .nav-item, .chip');
+    if (interactive) {
+      playSfx('click');
+    }
+  }, true);
 
   function toggleFxMode() {
     fxEnabled = !fxEnabled;
@@ -5944,6 +5992,7 @@
         ['5', 'Tuần 5 (W5 · Nền tảng xác suất)'],
         ['6', 'Tuần 6 (W6 · Phân phối & Biến NN)'],
         ['7', 'Tuần 7 (W7 · Kỳ vọng, Phương sai & Chuẩn)'],
+        ['8', 'Tuần 8 (W8 · Ôn tập & Luyện tập giữa kỳ)'],
         ['9', 'Tuần 9 (W9 · CLT & Khoảng tin cậy)'],
         ['10', 'Tuần 10 (W10 · Bootstrap & Kiểm định)'],
         ['11', 'Tuần 11 (W11 · Kiểm định 2 mẫu & χ²)'],
@@ -6088,7 +6137,9 @@
     syncQuizWeekDropdown();
     const arena = document.getElementById('quizArenaCard');
     const lectureCard = document.getElementById('lectureCard');
+    const uploadCard = document.getElementById('uploadCard');
     if (lectureCard) lectureCard.style.display = 'none';
+    if (uploadCard) uploadCard.style.display = 'none';
     if (arena) {
       arena.style.display = 'block';
       arena.classList.remove('anim-enter');
@@ -6107,7 +6158,9 @@
   function closeQuizArena() {
     quizState.isOpen = false;
     const arena = document.getElementById('quizArenaCard');
+    const uploadCard = document.getElementById('uploadCard');
     if (arena) arena.style.display = 'none';
+    if (uploadCard) uploadCard.style.display = 'block';
     renderSubjects();
     renderMain();
   }
@@ -6147,7 +6200,8 @@
     }
 
     const limitEl = document.getElementById('quizCountSelect');
-    const maxCount = customSubset ? customSubset.length : parseInt(limitEl ? limitEl.value : '15', 10);
+    const rawLimit = parseInt(limitEl ? limitEl.value : '15', 10);
+    const maxCount = customSubset ? customSubset.length : (rawLimit >= 9999 ? pool.length : rawLimit);
 
     // Shuffle questions AND shuffle each question's 4 options independently!
     const shuffledPool = shuffleArray(pool).slice(0, maxCount);
@@ -6414,6 +6468,7 @@
   function retryMissedQuestions() {
     const subset = quizState.missedQuestions.map(mq => ({
       subject: mq.subject,
+      week: mq.week,
       diff: mq.diff,
       topic: mq.topic,
       q: mq.q,
@@ -6446,11 +6501,677 @@
     }
   });
 
+  /* =========================================================
+     INTERACTIVE CURSOR FX (PERSONA) & DYNAMIC BACKGROUND FX ENGINE
+     ========================================================= */
+  let currentCursorFx = localStorage.getItem('eos_cursor_fx') || 'p5';
+  if (!['p5', 'p3', 'p4', 'none'].includes(currentCursorFx)) currentCursorFx = 'p5';
+  let currentBgFx = localStorage.getItem('eos_bg_fx') || 'none';
+  let personaTrailEnabled = localStorage.getItem('persona_trail') !== 'false';
+  let bgCanvasEl = null, bgCtx = null, bgLoopId = null;
+
+  function syncPersonaMouseFx(mode) {
+    if (!window.PersonaMouseFX) return;
+    if (mode === 'none') {
+      window.PersonaMouseFX.setCustomCursor(false);
+      window.PersonaMouseFX.setTrail(false);
+      window.PersonaMouseFX.setClickFx('off');
+    } else {
+      const theme = ['p3', 'p4', 'p5'].includes(mode) ? mode : 'p5';
+      window.PersonaMouseFX.setTheme(theme);
+      window.PersonaMouseFX.setCustomCursor(true);
+      window.PersonaMouseFX.setTrail(personaTrailEnabled);
+      window.PersonaMouseFX.setClickFx('theme');
+    }
+  }
+
+  function togglePersonaTrail() {
+    personaTrailEnabled = !personaTrailEnabled;
+    localStorage.setItem('persona_trail', String(personaTrailEnabled));
+    const btn = document.getElementById('trailToggleBtn');
+    if (btn) {
+      btn.textContent = personaTrailEnabled ? '✨ Đuôi: BẬT' : '✨ Đuôi: TẮT';
+      btn.classList.toggle('on', personaTrailEnabled);
+    }
+    if (window.PersonaMouseFX && currentCursorFx !== 'none') {
+      window.PersonaMouseFX.setTrail(personaTrailEnabled);
+    }
+  }
+
+  function setCursorFx(mode) {
+    currentCursorFx = mode || 'p5';
+    localStorage.setItem('eos_cursor_fx', currentCursorFx);
+    syncPersonaMouseFx(currentCursorFx);
+  }
+
+  function setBgFx(mode) {
+    currentBgFx = mode || 'none';
+    localStorage.setItem('eos_bg_fx', currentBgFx);
+    startBgFxLoop();
+  }
+
+  function initCursorAndBgFx() {
+    const cSel = document.getElementById('cursorFxSelect');
+    const bSel = document.getElementById('bgFxSelect');
+    const tBtn = document.getElementById('trailToggleBtn');
+    if (cSel) cSel.value = currentCursorFx;
+    if (bSel) bSel.value = currentBgFx;
+    if (tBtn) {
+      tBtn.textContent = personaTrailEnabled ? '✨ Đuôi: BẬT' : '✨ Đuôi: TẮT';
+      tBtn.classList.toggle('on', personaTrailEnabled);
+    }
+    syncPersonaMouseFx(currentCursorFx);
+
+    bgCanvasEl = document.getElementById('bgFxCanvas');
+    if (bgCanvasEl) {
+      bgCtx = bgCanvasEl.getContext('2d');
+      const resizeBg = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        bgCanvasEl.width = Math.floor(window.innerWidth * dpr);
+        bgCanvasEl.height = Math.floor(window.innerHeight * dpr);
+        bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      resizeBg();
+      window.addEventListener('resize', resizeBg);
+    }
+
+    startBgFxLoop();
+  }
+
+  function startBgFxLoop() {
+    if (bgLoopId) { cancelAnimationFrame(bgLoopId); bgLoopId = null; }
+    if (!bgCtx || !bgCanvasEl) return;
+    bgCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    if (currentBgFx === 'none') return;
+
+    const W = () => window.innerWidth;
+    const H = () => window.innerHeight;
+    const nodes = Array.from({ length: 65 }, () => ({
+      x: Math.random() * W(),
+      y: Math.random() * H(),
+      vx: (Math.random() - 0.5) * 0.85,
+      vy: (Math.random() - 0.5) * 0.85,
+      r: 1.8 + Math.random() * 2.4
+    }));
+    const cols = Math.floor(W() / 22);
+    const drops = Array.from({ length: Math.max(20, cols) }, () => Math.random() * -40);
+    const glyphs = '01∑∫πλμσΔΩ∞√≈≠≤≥';
+    let phase = 0;
+
+    const renderBg = () => {
+      if (currentBgFx === 'none') {
+        bgCtx.clearRect(0, 0, W(), H());
+        bgLoopId = null;
+        return;
+      }
+      const w = W(), h = H();
+      bgCtx.clearRect(0, 0, w, h);
+
+      if (currentBgFx === 'particles' || currentBgFx === 'constellation') {
+        for (let i = 0; i < nodes.length; i++) {
+          const p = nodes[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > w) p.vx *= -1;
+          if (p.y < 0 || p.y > h) p.vy *= -1;
+
+          bgCtx.beginPath();
+          bgCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          bgCtx.fillStyle = 'rgba(99, 102, 241, 0.32)';
+          bgCtx.fill();
+
+          if (currentBgFx === 'constellation') {
+            for (let j = i + 1; j < nodes.length; j++) {
+              const q = nodes[j];
+              const d = Math.hypot(p.x - q.x, p.y - q.y);
+              if (d < 125) {
+                bgCtx.beginPath();
+                bgCtx.moveTo(p.x, p.y);
+                bgCtx.lineTo(q.x, q.y);
+                bgCtx.strokeStyle = `rgba(56, 189, 248, ${(1 - d / 125) * 0.25})`;
+                bgCtx.lineWidth = 1;
+                bgCtx.stroke();
+              }
+            }
+          }
+        }
+      } else if (currentBgFx === 'matrix') {
+        bgCtx.font = '14px monospace';
+        bgCtx.fillStyle = 'rgba(16, 185, 129, 0.24)';
+        for (let i = 0; i < drops.length; i++) {
+          const ch = glyphs[Math.floor(Math.random() * glyphs.length)];
+          bgCtx.fillText(ch, i * 22, drops[i] * 18);
+          if (drops[i] * 18 > h && Math.random() > 0.975) drops[i] = 0;
+          drops[i] += 0.45;
+        }
+      } else if (currentBgFx === 'aurora') {
+        phase += 0.012;
+        const g = bgCtx.createLinearGradient(0, 0, w, h);
+        g.addColorStop(0, `hsla(${(phase * 40) % 360}, 85%, 60%, 0.11)`);
+        g.addColorStop(0.5, `hsla(${(phase * 40 + 120) % 360}, 85%, 60%, 0.11)`);
+        g.addColorStop(1, `hsla(${(phase * 40 + 240) % 360}, 85%, 60%, 0.11)`);
+        bgCtx.fillStyle = g;
+        bgCtx.fillRect(0, 0, w, h);
+      }
+
+      bgLoopId = requestAnimationFrame(renderBg);
+    };
+    bgLoopId = requestAnimationFrame(renderBg);
+  }
+
+  /* =========================================================
+     EXERCISE FILE STORAGE & INLINE VIEWER (PDF / TXT / JSON)
+     ========================================================= */
+  const EX_DB_NAME = 'EOS_Exercise_Files_DB';
+  let activeExIndex = 0;
+  let activeExerciseObjectUrl = null;
+
+  function revokeExerciseObjectUrl() {
+    if (activeExerciseObjectUrl) {
+      URL.revokeObjectURL(activeExerciseObjectUrl);
+      activeExerciseObjectUrl = null;
+    }
+  }
+
+  function openExDb() {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open(EX_DB_NAME, 1);
+      req.onupgradeneeded = e => e.target.result.createObjectStore('files', { keyPath: 'id' });
+      req.onsuccess = e => resolve(e.target.result);
+      req.onerror = e => reject(e.target.error);
+    });
+  }
+
+  async function saveExBlob(id, blob) {
+    const db = await openExDb();
+    return new Promise((res, rej) => {
+      const tx = db.transaction('files', 'readwrite');
+      tx.objectStore('files').put({ id, blob });
+      tx.oncomplete = () => res();
+      tx.onerror = e => rej(e.target.error);
+    });
+  }
+
+  async function getExBlob(id) {
+    const db = await openExDb();
+    return new Promise((res, rej) => {
+      const tx = db.transaction('files', 'readonly');
+      const r = tx.objectStore('files').get(id);
+      r.onsuccess = () => res(r.result ? r.result.blob : null);
+      r.onerror = e => rej(e.target.error);
+    });
+  }
+
+  async function deleteExBlob(id) {
+    const db = await openExDb();
+    return new Promise((res, rej) => {
+      const tx = db.transaction('files', 'readwrite');
+      tx.objectStore('files').delete(id);
+      tx.oncomplete = () => res();
+      tx.onerror = e => rej(e.target.error);
+      tx.onabort = e => rej(e.target.error || new Error('Không thể xóa file bài tập.'));
+    });
+  }
+
+  async function handleExerciseFiles(fileList) {
+    const files = Array.from(fileList).filter(f => /\.(pdf|txt|json)$/i.test(f.name));
+    if (!files.length) return alert('Chỉ hỗ trợ định dạng .pdf, .txt hoặc .json!');
+    const subj = getActiveSubject();
+    const week = subj.weeks[state.activeWeekIndex];
+    if (!week) return;
+    if (!week.exercises) week.exercises = [];
+
+    for (const file of files) {
+      const ext = file.name.split('.').pop().toLowerCase();
+      const id = `ex_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      if (ext === 'pdf') {
+        await saveExBlob(id, file);
+        week.exercises.push({ id, name: file.name, type: 'pdf', uploadedAt: new Date().toLocaleString('vi-VN') });
+      } else {
+        const text = await file.text();
+        week.exercises.push({ id, name: file.name, type: ext, content: text, uploadedAt: new Date().toLocaleString('vi-VN') });
+      }
+    }
+    activeExIndex = week.exercises.length - 1;
+    saveState();
+    renderExercisesTab(week);
+  }
+
+  async function renderExercisesTab(week) {
+    const list = (week && week.exercises) || [];
+    const countEl = document.getElementById('exCount');
+    if (countEl) countEl.textContent = list.length;
+    const tabsEl = document.getElementById('exFileTabs');
+    const viewerEl = document.getElementById('exViewerArea');
+    if (!tabsEl || !viewerEl) return;
+
+    tabsEl.innerHTML = '';
+    revokeExerciseObjectUrl();
+    if (!list.length) {
+      viewerEl.innerHTML = '<div style="color:var(--text-muted);font-size:0.9rem;">Chưa có file bài tập nào cho tuần này. Nhấn vào khung phía trên để tải lên file .pdf, .txt hoặc .json.</div>';
+      return;
+    }
+    if (activeExIndex >= list.length) activeExIndex = 0;
+
+    list.forEach((item, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'sub-tab' + (idx === activeExIndex ? ' active' : '');
+      btn.textContent = `${item.type.toUpperCase()} · ${item.name}`;
+      btn.onclick = () => { activeExIndex = idx; renderExercisesTab(week); };
+      tabsEl.appendChild(btn);
+    });
+
+    const cur = list[activeExIndex];
+    const headerHtml = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <strong>📄 ${escapeHtml(cur.name)} <span style="font-weight:400;font-size:0.8rem;color:var(--text-muted);">(${cur.uploadedAt})</span></strong>
+      <button style="color:var(--danger);" onclick="deleteExerciseItem(${activeExIndex})">🗑️ Xóa file này</button>
+    </div>`;
+
+    if (cur.type === 'pdf') {
+      const blob = await getExBlob(cur.id);
+      if (!blob) {
+        viewerEl.innerHTML = headerHtml + '<div class="delete-warn-box">Không tìm thấy dữ liệu PDF trong IndexedDB (vui lòng tải lại file).</div>';
+        return;
+      }
+      activeExerciseObjectUrl = URL.createObjectURL(blob);
+      const url = activeExerciseObjectUrl;
+      viewerEl.innerHTML = headerHtml + `<iframe src="${url}" style="width:100%;height:78vh;border:1px solid var(--border);border-radius:10px;background:#fff;"></iframe>`;
+    } else if (cur.type === 'txt') {
+      viewerEl.innerHTML = headerHtml + `<div class="card markdown-body" style="background:var(--surface-alt);">${renderMarkdownSafe(cur.content)}</div>`;
+      renderKaTeX(viewerEl);
+    } else if (cur.type === 'json') {
+      let bodyHtml = '';
+      try {
+        const parsed = JSON.parse(cur.content);
+        const qArr = Array.isArray(parsed) ? parsed : (parsed.questions || parsed.exercises || null);
+        if (Array.isArray(qArr)) {
+          bodyHtml = qArr.map((q, i) => `
+            <div class="question-box">
+              <strong>Bài ${i + 1}:</strong>
+              <div class="markdown-body" style="margin-top:6px;">${renderMarkdownSafe(q.question || q.q || q.text || JSON.stringify(q))}</div>
+              ${(q.solution || q.explain || q.answer) ? `<details style="margin-top:10px;"><summary style="cursor:pointer;font-weight:700;color:var(--primary);">👁️ Xem lời giải / đáp án</summary><div class="question-solution markdown-body">${renderMarkdownSafe(String(q.solution || q.explain || q.answer))}</div></details>` : ''}
+            </div>`).join('');
+        } else {
+          bodyHtml = `<pre><code>${escapeHtml(JSON.stringify(parsed, null, 2))}</code></pre>`;
+        }
+      } catch (e) {
+        bodyHtml = `<pre><code>${escapeHtml(cur.content)}</code></pre>`;
+      }
+      viewerEl.innerHTML = headerHtml + bodyHtml;
+      renderKaTeX(viewerEl);
+    }
+  }
+
+  async function deleteExerciseItem(idx) {
+    const week = getActiveSubject().weeks[state.activeWeekIndex];
+    if (!week || !week.exercises || !week.exercises[idx]) return;
+    const [removed] = week.exercises.splice(idx, 1);
+    activeExIndex = Math.max(0, Math.min(idx - 1, week.exercises.length - 1));
+    revokeExerciseObjectUrl();
+    saveState();
+    renderExercisesTab(week);
+    if (removed && removed.type === 'pdf' && removed.id) {
+      try {
+        await deleteExBlob(removed.id);
+      } catch (error) {
+        console.error('Không thể xóa dữ liệu PDF khỏi IndexedDB:', error);
+      }
+    }
+  }
+
   window.addEventListener('DOMContentLoaded', () => {
     initFxCanvas();
+    initCursorAndBgFx();
     updateQuizBankStatsBanner();
     init();
   });
+</script>
+<script>
+/**
+ * persona-mouse-fx.js
+ * Module hiệu ứng trỏ chuột, dải đuôi tự tan (~250ms), click FX và hover FX chuẩn Persona (P3R / P4G / P5R)
+ * Dùng chung cho cả phần Bài giảng (index) và phần Quiz.
+ */
+
+(function () {
+  const STYLE_ID = 'persona-mouse-fx-style';
+  if (document.getElementById(STYLE_ID)) return;
+
+  // 1. Tự động chèn CSS cần thiết cho con trỏ & tương tác nút/link
+  const style = document.createElement('style');
+  style.id = STYLE_ID;
+  style.textContent = `
+    @media (pointer: fine) {
+      html.persona-cursor-active,
+      html.persona-cursor-active * {
+        cursor: none !important;
+      }
+    }
+
+    #personaFxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9998;
+    }
+
+    #personaCustomCursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.08s ease-out, border-color 0.15s, background 0.15s;
+      display: none;
+    }
+
+    html.persona-cursor-active #personaCustomCursor {
+      display: block;
+    }
+
+    /* --- TRỎ CHUỘT PERSONA 3 RELOAD --- */
+    [data-persona-theme="p3"] #personaCustomCursor {
+      width: 24px;
+      height: 24px;
+      border: 2px solid #00f0ff;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #00f0ff, inset 0 0 6px #00f0ff;
+    }
+    [data-persona-theme="p3"] #personaCustomCursor::after {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      background: #00f0ff;
+      border-radius: 50%;
+    }
+    [data-persona-theme="p3"] #personaCustomCursor.hovering {
+      transform: translate(-50%, -50%) scale(1.45) rotate(45deg);
+      border-radius: 4px;
+      border-color: #ffffff;
+    }
+
+    /* --- TRỎ CHUỘT PERSONA 4 GOLDEN --- */
+    [data-persona-theme="p4"] #personaCustomCursor {
+      width: 0;
+      height: 0;
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-bottom: 20px solid #ffe600;
+      filter: drop-shadow(2px 3px 0 #111) drop-shadow(-1px -1px 0 #111);
+      transform: translate(-30%, -20%) rotate(-32deg);
+    }
+    [data-persona-theme="p4"] #personaCustomCursor.hovering {
+      transform: translate(-30%, -20%) rotate(-32deg) scale(1.3);
+      border-bottom-color: #ff2a85;
+    }
+
+    /* --- TRỎ CHUỘT PERSONA 5 ROYAL --- */
+    [data-persona-theme="p5"] #personaCustomCursor {
+      width: 26px;
+      height: 26px;
+      background: #d91616;
+      clip-path: polygon(50% 0%, 65% 35%, 100% 50%, 65% 65%, 50% 100%, 35% 65%, 0% 50%, 35% 35%);
+      filter: drop-shadow(0 0 4px #ffffff);
+    }
+    [data-persona-theme="p5"] #personaCustomCursor.hovering {
+      transform: translate(-50%, -50%) scale(1.5) rotate(45deg);
+      background: #ffffff;
+      filter: drop-shadow(0 0 6px #d91616);
+    }
+
+    /* --- HIỆU ỨNG HOVER & CLICK NHẸ CHO CÁC PHẦN TỬ TƯƠNG TÁC TRONG BÀI GIẢNG --- */
+    .persona-interactive {
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s !important;
+    }
+    .persona-interactive:active {
+      /* Avoid moving/resizing tab hitboxes while the pointer is pressed. */
+      transform: none !important;
+      filter: brightness(0.96);
+    }
+
+    /* Lecture navigation must remain directly clickable with Persona FX enabled. */
+    .sub-tabs,
+    .sub-tabs .sub-tab {
+      pointer-events: auto !important;
+      touch-action: manipulation;
+    }
+
+    @media (pointer: coarse) {
+      #personaCustomCursor { display: none !important; }
+    }
+  `;
+  document.head.appendChild(style);
+
+  // 2. Tạo DOM cho Canvas & Con trỏ
+  const canvas = document.createElement('canvas');
+  canvas.id = 'personaFxCanvas';
+  const cursor = document.createElement('div');
+  cursor.id = 'personaCustomCursor';
+
+  function mountElements() {
+    if (!document.body) return;
+    if (!document.getElementById('personaFxCanvas')) document.body.appendChild(canvas);
+    if (!document.getElementById('personaCustomCursor')) document.body.appendChild(cursor);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mountElements);
+  } else {
+    mountElements();
+  }
+
+  const ctx = canvas.getContext('2d');
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.floor(window.innerWidth * dpr);
+    canvas.height = Math.floor(window.innerHeight * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  // 3. Cấu hình trạng thái mặc định (tự đồng bộ localStorage giữa index và trang quiz)
+  const state = {
+    theme: localStorage.getItem('persona_theme') || 'p5',         // 'p3' | 'p4' | 'p5'
+    clickFx: localStorage.getItem('persona_click_fx') || 'theme', // 'theme' | 'ripple' | 'slash' | 'off'
+    trail: localStorage.getItem('persona_trail') !== 'false',     // true | false
+    customCursor: localStorage.getItem('persona_cursor') !== 'false'
+  };
+
+  function applyState() {
+    document.documentElement.setAttribute('data-persona-theme', state.theme);
+    if (state.customCursor && window.matchMedia('(pointer: fine)').matches) {
+      document.documentElement.classList.add('persona-cursor-active');
+    } else {
+      document.documentElement.classList.remove('persona-cursor-active');
+    }
+  }
+  applyState();
+
+  function getThemeColor() {
+    if (state.theme === 'p3') return '#00f0ff';
+    if (state.theme === 'p4') return '#ffe600';
+    return '#d91616';
+  }
+
+  // 4. Theo dõi chuột, tự động nhận diện nút/link/thẻ bài giảng khi rê chuột vào
+  let trailPoints = [];
+  let clickParticles = [];
+  const MAX_TRAIL = 12; // Dải ngắn, tự tan nhanh
+
+  const INTERACTIVE_SELECTOR = 'a, button, summary, [role="button"], input, select, textarea, .card, .lesson-item, .option-btn, .tab-btn, .week-item, .subject-item, [data-hover]';
+
+  window.addEventListener('mousemove', (e) => {
+    cursor.style.left = `${e.clientX}px`;
+    cursor.style.top = `${e.clientY}px`;
+
+    const target = e.target && e.target.closest ? e.target.closest(INTERACTIVE_SELECTOR) : null;
+    if (target) {
+      cursor.classList.add('hovering');
+      target.classList.add('persona-interactive');
+    } else {
+      cursor.classList.remove('hovering');
+    }
+
+    if (state.trail) {
+      trailPoints.push({ x: e.clientX, y: e.clientY, life: 1.0 });
+      if (trailPoints.length > MAX_TRAIL) trailPoints.shift();
+    }
+  }, { passive: true });
+
+  window.addEventListener('mousedown', (e) => {
+    if (state.clickFx === 'off') return;
+    spawnClickFx(e.clientX, e.clientY);
+  }, { passive: true });
+
+  function spawnClickFx(x, y) {
+    const mode = state.clickFx === 'theme' ? state.theme : state.clickFx;
+    const color = getThemeColor();
+
+    if (mode === 'p3' || mode === 'ripple') {
+      clickParticles.push({ type: 'ring', x, y, r: 4, maxR: 48, life: 1, color: mode === 'ripple' ? '#00f0ff' : color });
+      clickParticles.push({ type: 'ring', x, y, r: 2, maxR: 28, life: 0.85, color: '#ffffff' });
+    } else if (mode === 'p4') {
+      for (let i = 0; i < 8; i++) {
+        const angle = (Math.PI * 2 * i) / 8;
+        clickParticles.push({
+          type: 'spark', x, y,
+          vx: Math.cos(angle) * 4.2,
+          vy: Math.sin(angle) * 4.2,
+          size: 6, life: 1,
+          color: i % 2 === 0 ? '#ffe600' : '#ff2a85'
+        });
+      }
+    } else if (mode === 'p5' || mode === 'slash') {
+      clickParticles.push({ type: 'slash', x, y, angle: -0.45, len: 0, maxLen: 68, life: 1, color: '#d91616' });
+      clickParticles.push({ type: 'slash', x, y, angle: 0.35, len: 0, maxLen: 50, life: 0.9, color: '#ffffff' });
+      for (let i = 0; i < 5; i++) {
+        const a = Math.random() * Math.PI * 2;
+        clickParticles.push({
+          type: 'shard', x, y,
+          vx: Math.cos(a) * (3 + Math.random() * 3.5),
+          vy: Math.sin(a) * (3 + Math.random() * 3.5),
+          size: 7, life: 1,
+          color: i % 2 === 0 ? '#d91616' : '#ffffff'
+        });
+      }
+    }
+  }
+
+  document.addEventListener('mouseleave', () => { cursor.style.opacity = '0'; });
+  document.addEventListener('mouseenter', () => { cursor.style.opacity = '1'; });
+
+  function loop() {
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+    // Dải đuôi chuột tự tan sau ~250ms
+    if (trailPoints.length > 1) {
+      for (let i = 1; i < trailPoints.length; i++) {
+        const p0 = trailPoints[i - 1];
+        const p1 = trailPoints[i];
+        ctx.beginPath();
+        ctx.moveTo(p0.x, p0.y);
+        ctx.lineTo(p1.x, p1.y);
+        ctx.strokeStyle = getThemeColor();
+        ctx.globalAlpha = p1.life * 0.5;
+        ctx.lineWidth = p1.life * (state.theme === 'p5' ? 5 : 3.5);
+        ctx.lineCap = 'round';
+        ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 1;
+
+    for (let i = trailPoints.length - 1; i >= 0; i--) {
+      trailPoints[i].life -= 0.075; // Tan nhanh, không gây rối mắt khi đọc bài giảng
+      if (trailPoints[i].life <= 0) trailPoints.splice(i, 1);
+    }
+
+    // Click FX
+    for (let i = clickParticles.length - 1; i >= 0; i--) {
+      const p = clickParticles[i];
+      p.life -= 0.06;
+      if (p.life <= 0) {
+        clickParticles.splice(i, 1);
+        continue;
+      }
+
+      ctx.save();
+      ctx.globalAlpha = p.life;
+
+      if (p.type === 'ring') {
+        p.r += (p.maxR - p.r) * 0.22;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = 2.2 * p.life;
+        ctx.stroke();
+      } else if (p.type === 'spark') {
+        p.x += p.vx;
+        p.y += p.vy;
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size * p.life, p.size * p.life);
+      } else if (p.type === 'slash') {
+        p.len += (p.maxLen - p.len) * 0.35;
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.moveTo(-p.len, 0);
+        ctx.lineTo(0, -4.5 * p.life);
+        ctx.lineTo(p.len, 0);
+        ctx.lineTo(0, 4.5 * p.life);
+        ctx.closePath();
+        ctx.fill();
+      } else if (p.type === 'shard') {
+        p.x += p.vx;
+        p.y += p.vy;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y - p.size * p.life);
+        ctx.lineTo(p.x + p.size * p.life, p.y);
+        ctx.lineTo(p.x - p.size * 0.5 * p.life, p.y + p.size * p.life);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    requestAnimationFrame(loop);
+  }
+  loop();
+
+  // 5. API điều khiển từ giao diện (lưu vào localStorage để đồng bộ xuyên suốt các trang)
+  window.PersonaMouseFX = {
+    setTheme(theme) {
+      state.theme = theme;
+      localStorage.setItem('persona_theme', theme);
+      applyState();
+    },
+    setClickFx(mode) {
+      state.clickFx = mode;
+      localStorage.setItem('persona_click_fx', mode);
+    },
+    setTrail(enabled) {
+      state.trail = Boolean(enabled);
+      localStorage.setItem('persona_trail', String(state.trail));
+      if (!state.trail) trailPoints = [];
+    },
+    setCustomCursor(enabled) {
+      state.customCursor = Boolean(enabled);
+      localStorage.setItem('persona_cursor', String(state.customCursor));
+      applyState();
+    },
+    getState() {
+      return { ...state };
+    }
+  };
+  if (typeof syncPersonaMouseFx === 'function' && typeof currentCursorFx !== 'undefined') {
+    syncPersonaMouseFx(currentCursorFx);
+  }
+})();
 </script>
 </body>
 </html>
