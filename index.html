@@ -1364,19 +1364,19 @@
 
 <header>
   <div class="brand">
-    <h1>Hệ Thống Ôn Thi Cuối Kỳ (EOS)</h1>
-    <span class="badge">Academic Portal · Bùng Nổ</span>
+    <h1>Hệ Thống Học Tập LMS</h1>
+    <span class="badge">LMS Portal</span>
   </div>
   <div class="toolbar">
-    <button id="fxModeBtn" class="fx-toggle-btn on" onclick="toggleFxMode()" title="Bật/tắt hiệu ứng bùng nổ">💥 FX: BÙNG NỔ</button>
-    <button id="sfxModeBtn" class="fx-toggle-btn on" onclick="toggleSfxMode()" title="Bật/tắt âm thanh hiệu ứng">🔊 SFX: BẬT</button>
+    <button id="fxModeBtn" class="fx-toggle-btn on" onclick="toggleFxMode()" title="Bật/tắt hiệu ứng bùng nổ">FX: BẬT</button>
+    <button id="sfxModeBtn" class="fx-toggle-btn on" onclick="toggleSfxMode()" title="Bật/tắt âm thanh hiệu ứng">SFX: BẬT</button>
     <select id="cursorFxSelect" class="quiz-count-select" onchange="setCursorFx(this.value)" title="Đổi hiệu ứng con trỏ chuột Persona">
       <option value="p5"> Chuột: Đỏ</option>
       <option value="p3"> Chuột: Xanh</option>
       <option value="p4"> Chuột: Vàng</option>
-      <option value="none">🚫 Chuột: Tắt</option>
+      <option value="none"> Tắt</option>
     </select>
-    <button id="trailToggleBtn" class="fx-toggle-btn on" onclick="togglePersonaTrail()" title="Bật/tắt dải đuôi chuột">✨ Đuôi: BẬT</button>
+    <button id="trailToggleBtn" class="fx-toggle-btn on" onclick="togglePersonaTrail()" title="Bật/tắt dải đuôi chuột">Đuôi chuột: BẬT</button>
     <select id="bgFxSelect" class="quiz-count-select" onchange="setBgFx(this.value)" title="Đổi hiệu ứng nền động">
       <option value="none">🌌 Nền: Tĩnh (Mặc định)</option>
       <option value="particles">✨ Nền: Hạt bay lơ lửng</option>
@@ -1438,9 +1438,9 @@
     <div class="card" id="quizArenaCard">
       <div class="quiz-top-banner">
         <div class="quiz-title-group">
-          <h2>🔥 Đấu Trường Trắc Nghiệm EOS — Trộn Đề Đa Độ Khó</h2>
+          <h2>Trắc Nghiệm Quiz</h2>
           <div id="quizBankStatsLine" style="font-size: 0.84rem; color: var(--text-muted); margin-top: 2px;">
-            Ngân hàng 2.500+ câu hỏi · Trộn ngẫu nhiên câu hỏi &amp; đáp án A/B/C/D · Giải thích KaTeX chi tiết
+            Ngân hàng 2.500+ câu hỏi · Trộn ngẫu nhiên câu hỏi &amp; đáp án A/B/C/D · Giải thích chi tiết
           </div>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -1452,10 +1452,10 @@
       <div class="quiz-controls-bar">
         <span style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Độ khó:</span>
         <button class="quiz-filter-pill active" data-diff="mixed" onclick="setQuizDifficulty('mixed')">🎲 Trộn lẫn lộn</button>
-        <button class="quiz-filter-pill" data-diff="easy" onclick="setQuizDifficulty('easy')">🟢 Dễ</button>
-        <button class="quiz-filter-pill" data-diff="medium" onclick="setQuizDifficulty('medium')">🟡 Trung bình</button>
-        <button class="quiz-filter-pill" data-diff="hard" onclick="setQuizDifficulty('hard')">🔴 Khó (Boss)</button>
-        <button class="quiz-filter-pill" data-diff="chaos" onclick="setQuizDifficulty('chaos')">💀 Siêu Hỗn Loạn (Tất cả môn)</button>
+        <button class="quiz-filter-pill" data-diff="easy" onclick="setQuizDifficulty('easy')"> Dễ</button>
+        <button class="quiz-filter-pill" data-diff="medium" onclick="setQuizDifficulty('medium')"> Trung bình</button>
+        <button class="quiz-filter-pill" data-diff="hard" onclick="setQuizDifficulty('hard')"> Khó </button>
+        <button class="quiz-filter-pill" data-diff="chaos" onclick="setQuizDifficulty('chaos')">Rất khó (Tất cả môn)</button>
 
         <div style="margin-left:auto; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
           <label for="quizWeekSelect" style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">Tuần:</label>
@@ -1542,8 +1542,8 @@
       <div class="sub-tabs">
         <button class="sub-tab active" data-tab="summary" onclick="switchSubTab('summary')">Tóm tắt &amp; Công thức EOS</button>
         <button class="sub-tab" data-tab="questions" onclick="switchSubTab('questions')">Câu hỏi trong file gốc (<span id="qCount">0</span>)</button>
-        <button class="sub-tab" data-tab="weekquiz" onclick="switchSubTab('weekquiz')">🎯 Trắc nghiệm củng cố tuần (<span id="weekQuizCount">0</span>)</button>
-        <button class="sub-tab" data-tab="exercises" onclick="switchSubTab('exercises')">📝 Bài tập (<span id="exCount">0</span>)</button>
+        <button class="sub-tab" data-tab="weekquiz" onclick="switchSubTab('weekquiz')">Trắc nghiệm củng cố tuần (<span id="weekQuizCount">0</span>)</button>
+        <button class="sub-tab" data-tab="exercises" onclick="switchSubTab('exercises')">Bài tập (<span id="exCount">0</span>)</button>
         <button class="sub-tab" data-tab="raw" onclick="switchSubTab('raw')">Nội dung bài giảng gốc</button>
         <span id="dedupBadge" class="dedup-banner" style="display:none;" title="Hệ thống đã gộp các bảng công thức & bảng tra cứu thành 1 bảng duy nhất">
           ✓ Đã gộp thành 1 bảng công thức duy nhất
@@ -1565,7 +1565,7 @@
 
       <div id="tab-exercises" style="display:none;">
         <div class="dropzone" id="exDropzone" onclick="document.getElementById('exFileInput').click()" style="margin-bottom:16px;">
-          <strong>📤 Tải lên tài liệu Bài tập (.pdf, .txt, .json) cho tuần này</strong>
+          <strong>Tải lên tài liệu Bài tập (.pdf, .txt, .json) cho tuần này</strong>
           <p style="font-size:0.85rem;color:var(--text-muted);margin-top:4px;">
             Hỗ trợ xem trực tiếp PDF (khung nhúng tương tác), TXT (tự động render Markdown + công thức KaTeX) và JSON (đề bài + lời giải chi tiết).
           </p>
@@ -1584,7 +1584,7 @@
 <div class="modal-backdrop" id="guideModal" onclick="if(event.target===this) closeModal('guideModal')">
   <div class="modal">
     <div class="modal-header">
-      <h3>Hướng dẫn sử dụng hệ thống ôn thi EOS</h3>
+      <h3>Hướng dẫn sử dụng hệ thống học tập</h3>
       <button onclick="closeModal('guideModal')">Đóng</button>
     </div>
     <div class="alert-info">
@@ -1603,7 +1603,7 @@
 <div class="modal-backdrop" id="deleteSubjectModal" onclick="if(event.target===this) closeDeleteSubjectModal()">
   <div class="modal" style="max-width: 480px;">
     <div class="modal-header">
-      <h3 style="color: var(--danger);">⚠️ Xác nhận xóa môn học</h3>
+      <h3 style="color: var(--danger);">Xác nhận xóa môn học</h3>
       <button onclick="closeDeleteSubjectModal()">Hủy</button>
     </div>
     <div class="delete-warn-box">
@@ -2198,6 +2198,15 @@
 
   let currentSubTab = 'summary';
 
+  // Per-week render caches: avoid rebuilding heavy XSTK content on every week switch.
+  const weekMarkdownCache = new WeakMap();
+  const renderedQuestionsWeeks = new WeakSet();
+  const renderedQuizWeeks = new WeakSet();
+  const renderedExerciseSignatures = new WeakMap();
+  let activeQuestionsRenderWeek = null;
+  let activeQuizRenderWeek = null;
+  let activeExerciseRenderWeek = null;
+
   if (window.marked) {
     marked.setOptions({
       gfm: true,
@@ -2603,7 +2612,7 @@
     const quizBtn = document.createElement('button');
     quizBtn.id = 'subjectQuizLaunchBtn';
     quizBtn.className = 'quiz-launch-btn' + (quizState.isOpen ? ' active-arena' : '');
-    quizBtn.textContent = quizState.isOpen ? '📚 Quay lại Bài Giảng' : '🔥 Đấu Trường Trắc Nghiệm (Quiz)';
+    quizBtn.textContent = quizState.isOpen ? 'Quay lại bài giảng' : 'Trắc Nghiệm (Quiz)';
     quizBtn.onclick = (e) => {
       if (quizState.isOpen) {
         closeQuizArena();
@@ -2695,29 +2704,10 @@
       notedBtn.textContent = 'Đánh dấu Noted! (Đã xong)';
     }
 
-    // Consolidate 2 formula/lookup tables into 1 single deduplicated table
-    const cleanSummary = consolidateToSingleFormulaTable(week.summary || '_Chưa có nội dung tóm tắt._');
-    const cleanRaw = consolidateToSingleFormulaTable(week.rawMarkdown || '_Không có nội dung gốc._');
-
-    const totalMerged = cleanSummary.mergedCount + cleanRaw.mergedCount;
-    const dedupBadge = document.getElementById('dedupBadge');
-    if (dedupBadge) {
-      dedupBadge.style.display = totalMerged > 0 ? 'inline-flex' : 'none';
-    }
-
-    const summaryEl = document.getElementById('tab-summary');
-    const rawEl = document.getElementById('tab-raw');
-    summaryEl.innerHTML = renderMarkdownSafe(cleanSummary.text);
-    rawEl.innerHTML = renderMarkdownSafe(cleanRaw.text);
-
-    wrapTablesForSpaciousScroll(summaryEl);
-    wrapTablesForSpaciousScroll(rawEl);
-
     const questions = week.questions || [];
     document.getElementById('qCount').textContent = questions.length;
-    renderQuestions(questions);
-    renderWeekQuizTab(week);
-    renderExercisesTab(week);
+
+    // Only build the currently visible tab. Other tabs are rendered on demand.
     switchSubTab(currentSubTab);
   }
 
@@ -2758,7 +2748,70 @@
     const exEl = document.getElementById('tab-exercises');
     if (exEl) exEl.style.display = tab === 'exercises' ? 'block' : 'none';
     document.getElementById('tab-raw').style.display = tab === 'raw' ? 'block' : 'none';
-    renderKaTeX(document.getElementById('lectureCard'));
+
+    const subject = getActiveSubject();
+    const week = subject && subject.weeks && subject.weeks[state.activeWeekIndex];
+    if (!week) return;
+
+    if (tab === 'summary' || tab === 'raw') {
+      renderWeekMarkdownTab(week, tab);
+    } else if (tab === 'questions') {
+      if (activeQuestionsRenderWeek !== week) {
+        renderQuestions(week.questions || []);
+        renderedQuestionsWeeks.add(week);
+        activeQuestionsRenderWeek = week;
+      }
+    } else if (tab === 'weekquiz') {
+      if (activeQuizRenderWeek !== week) {
+        renderWeekQuizTab(week);
+        renderedQuizWeeks.add(week);
+        activeQuizRenderWeek = week;
+      }
+    } else if (tab === 'exercises') {
+      const signature = (week.exercises || []).map(x => `${x.id}:${x.name}:${x.type}:${x.uploadedAt}`).join('|');
+      if (activeExerciseRenderWeek !== week || renderedExerciseSignatures.get(week) !== signature) {
+        renderedExerciseSignatures.set(week, signature);
+        activeExerciseRenderWeek = week;
+        renderExercisesTab(week);
+      }
+    }
+  }
+
+  function renderWeekMarkdownTab(week, tab) {
+    const isSummary = tab === 'summary';
+    const element = document.getElementById(isSummary ? 'tab-summary' : 'tab-raw');
+    if (!element) return;
+    const source = isSummary
+      ? (week.summary || '_Chưa có nội dung tóm tắt._')
+      : (week.rawMarkdown || '_Không có nội dung gốc._');
+
+    let cache = weekMarkdownCache.get(week);
+    if (!cache) {
+      cache = Object.create(null);
+      weekMarkdownCache.set(week, cache);
+    }
+    const key = isSummary ? 'summary' : 'raw';
+    if (cache[key] && cache[key].source === source) {
+      element.innerHTML = cache[key].html;
+      if (isSummary && cache.dedupTotal != null) {
+        const badge = document.getElementById('dedupBadge');
+        if (badge) badge.style.display = cache.dedupTotal > 0 ? 'inline-flex' : 'none';
+      }
+      return;
+    }
+
+    const clean = consolidateToSingleFormulaTable(source);
+    element.innerHTML = renderMarkdownSafe(clean.text);
+    wrapTablesForSpaciousScroll(element);
+    renderKaTeX(element);
+    cache[key] = { source, html: element.innerHTML };
+
+    if (isSummary) {
+      // Keep badge count consistent without processing the hidden raw tab eagerly.
+      cache.dedupTotal = clean.mergedCount;
+      const badge = document.getElementById('dedupBadge');
+      if (badge) badge.style.display = clean.mergedCount > 0 ? 'inline-flex' : 'none';
+    }
   }
 
   /* =========================================================
@@ -3216,6 +3269,8 @@
     // Subtle spark burst on any button click when FX enabled
     document.addEventListener('click', (e) => {
       if (!fxEnabled) return;
+      // Keep the entire lecture/content area visually stable on ordinary clicks.
+      if (e.target.closest('#lectureCard')) return;
       const btn = e.target.closest('button');
       if (!btn || btn.classList.contains('quiz-option-btn')) return;
       fxBurstSparks(e.clientX, e.clientY, 14, ['#38bdf8', '#8b5cf6', '#f97316', '#facc15']);
@@ -3529,7 +3584,7 @@
     const btn = document.getElementById('fxModeBtn');
     if (btn) {
       btn.classList.toggle('on', fxEnabled);
-      btn.textContent = fxEnabled ? '💥 FX: BÙNG NỔ' : '💤 FX: TẮT';
+      btn.textContent = fxEnabled ? 'FX: BẬT' : 'FX: TẮT';
     }
     if (fxEnabled) {
       fxBurstConfetti(window.innerWidth / 2, 120, 45);
@@ -3541,7 +3596,7 @@
     const btn = document.getElementById('sfxModeBtn');
     if (btn) {
       btn.classList.toggle('on', sfxEnabled);
-      btn.textContent = sfxEnabled ? '🔊 SFX: BẬT' : '🔇 SFX: TẮT';
+      btn.textContent = sfxEnabled ? 'SFX: BẬT' : 'SFX: TẮT';
     }
     if (sfxEnabled) playSfx('shuffle');
   }
@@ -5918,13 +5973,13 @@
   }
 
   const CORRECT_CALLOUTS = [
-    'CHUẨN ĐÉT! 🎯', 'QUÁ ĐỈNH! 💥', 'GÁNH TEAM! 🚀', '10 ĐIỂM EOS! ⭐', 'ĐỈNH NÓC KỊCH TRẦN! ⚡'
+    'GOOD ONE', 'NICE!', 'GÚT CHÓP', '10/10', 'TRẢ LỜI TỐT'
   ];
   const COMBO_CALLOUTS = [
-    '🔥 COMBO X{c} — CHÁY PHỐ!', '⚡ UNSTOPPABLE X{c}!', '👑 GODLIKE X{c}!', '💥 HỦY DIỆT EOS X{c}!'
+    'PERFECT', 'UNSTOPPABLE X{c}!', 'GODLIKE X{c}!', 'HỦY DIỆT!'
   ];
   const WRONG_CALLOUTS = [
-    'TOANG RỒI! 💥', 'DÍNH BẪY EOS! ☠️', 'TRƯỢT VỎ CHUỐI! 🍌', 'ÔI THÔI MẤT COMBO! 💔', 'XEM LẠI CÔNG THỨC! 📚'
+    'TOANG', 'SAI RỒI', 'SAI NGÁO VL', 'TẠCH RỒI!', 'CỐ LÊN!'
   ];
 
   const WEEK_STATS_STORAGE = 'eos_week_quiz_stats_v1';
@@ -6502,7 +6557,7 @@
   });
 
   /* =========================================================
-     INTERACTIVE CURSOR FX & DYNAMIC BACKGROUND FX ENGINE
+     INTERACTIVE CURSOR FX (PERSONA) & DYNAMIC BACKGROUND FX ENGINE
      ========================================================= */
   let currentCursorFx = localStorage.getItem('eos_cursor_fx') || 'p5';
   if (!['p5', 'p3', 'p4', 'none'].includes(currentCursorFx)) currentCursorFx = 'p5';
@@ -6530,7 +6585,7 @@
     localStorage.setItem('persona_trail', String(personaTrailEnabled));
     const btn = document.getElementById('trailToggleBtn');
     if (btn) {
-      btn.textContent = personaTrailEnabled ? '✨ Đuôi: BẬT' : '✨ Đuôi: TẮT';
+      btn.textContent = personaTrailEnabled ? 'Đuôi chuột: BẬT' : 'Đuôi chuột: TẮT';
       btn.classList.toggle('on', personaTrailEnabled);
     }
     if (window.PersonaMouseFX && currentCursorFx !== 'none') {
@@ -6557,7 +6612,7 @@
     if (cSel) cSel.value = currentCursorFx;
     if (bSel) bSel.value = currentBgFx;
     if (tBtn) {
-      tBtn.textContent = personaTrailEnabled ? '✨ Đuôi: BẬT' : '✨ Đuôi: TẮT';
+      tBtn.textContent = personaTrailEnabled ? 'Đuôi chuột: BẬT' : 'Đuôi chuột: TẮT';
       tBtn.classList.toggle('on', personaTrailEnabled);
     }
     syncPersonaMouseFx(currentCursorFx);
@@ -6734,6 +6789,7 @@
     }
     activeExIndex = week.exercises.length - 1;
     saveState();
+    renderedExerciseSignatures.delete(week);
     renderExercisesTab(week);
   }
 
@@ -6808,6 +6864,7 @@
     const [removed] = week.exercises.splice(idx, 1);
     activeExIndex = Math.max(0, Math.min(idx - 1, week.exercises.length - 1));
     revokeExerciseObjectUrl();
+    renderedExerciseSignatures.delete(week);
     saveState();
     renderExercisesTab(week);
     if (removed && removed.type === 'pdf' && removed.id) {
@@ -6829,7 +6886,7 @@
 <script>
 /**
  * persona-mouse-fx.js
- * Module hiệu ứng trỏ chuột, dải đuôi tự tan (~250ms), click FX và hover FX 
+ * Module hiệu ứng trỏ chuột, dải đuôi tự tan (~250ms), click FX và hover FX chuẩn Persona (P3R / P4G / P5R)
  * Dùng chung cho cả phần Bài giảng (index) và phần Quiz.
  */
 
@@ -6872,7 +6929,7 @@
       display: block;
     }
 
-    /* --- TRỎ CHUỘT XANH --- */
+    /* --- TRỎ CHUỘT PERSONA 3 RELOAD --- */
     [data-persona-theme="p3"] #personaCustomCursor {
       width: 24px;
       height: 24px;
@@ -6893,7 +6950,7 @@
       border-color: #ffffff;
     }
 
-    /* --- TRỎ CHUỘT VÀNG --- */
+    /* --- TRỎ CHUỘT PERSONA 4 GOLDEN --- */
     [data-persona-theme="p4"] #personaCustomCursor {
       width: 0;
       height: 0;
@@ -6908,7 +6965,7 @@
       border-bottom-color: #ff2a85;
     }
 
-    /* --- TRỎ CHUỘT ĐỎ --- */
+    /* --- TRỎ CHUỘT PERSONA 5 ROYAL --- */
     [data-persona-theme="p5"] #personaCustomCursor {
       width: 26px;
       height: 26px;
@@ -6937,6 +6994,41 @@
     .sub-tabs .sub-tab {
       pointer-events: auto !important;
       touch-action: manipulation;
+    }
+
+    /* Keep the whole lecture panel visually stable while reading/clicking. */
+    #lectureCard,
+    #lectureCard *,
+    #lectureCard .persona-interactive,
+    #lectureCard .persona-interactive:active,
+    #lectureCard *::before,
+    #lectureCard *::after {
+      animation: none !important;
+      transition: none !important;
+      transform: none !important;
+      filter: none !important;
+    }
+
+    /* Clicking inside the lecture card must not trigger the global button
+       press/pop effect or a decorative pseudo-element flash. */
+    #lectureCard button:active,
+    #lectureCard a:active,
+    #lectureCard [role="button"]:active,
+    #lectureCard input:active,
+    #lectureCard select:active,
+    #lectureCard summary:active {
+      transform: none !important;
+      filter: none !important;
+      box-shadow: inherit !important;
+      animation: none !important;
+    }
+
+    #lectureCard button::before,
+    #lectureCard button::after,
+    #lectureCard .sub-tab::before,
+    #lectureCard .sub-tab::after {
+      animation: none !important;
+      transition: none !important;
     }
 
     @media (pointer: coarse) {
@@ -7008,12 +7100,20 @@
     cursor.style.left = `${e.clientX}px`;
     cursor.style.top = `${e.clientY}px`;
 
-    const target = e.target && e.target.closest ? e.target.closest(INTERACTIVE_SELECTOR) : null;
-    if (target) {
-      cursor.classList.add('hovering');
-      target.classList.add('persona-interactive');
-    } else {
+    // The lecture card is a static reading surface: do not apply Persona
+    // hover transitions or cursor-hover styling anywhere inside it.
+    const inLecture = e.target && e.target.closest && e.target.closest('#lectureCard');
+    if (inLecture) {
       cursor.classList.remove('hovering');
+      inLecture.classList.remove('persona-interactive');
+    } else {
+      const target = e.target && e.target.closest ? e.target.closest(INTERACTIVE_SELECTOR) : null;
+      if (target) {
+        cursor.classList.add('hovering');
+        target.classList.add('persona-interactive');
+      } else {
+        cursor.classList.remove('hovering');
+      }
     }
 
     if (state.trail) {
@@ -7024,6 +7124,9 @@
 
   window.addEventListener('mousedown', (e) => {
     if (state.clickFx === 'off') return;
+    // Disable click flashes throughout the lecture card, not only on its tabs.
+    // This prevents the layered FX engines from making content clicks look like flickering.
+    if (e.target && e.target.closest && e.target.closest('#lectureCard')) return;
     spawnClickFx(e.clientX, e.clientY);
   }, { passive: true });
 
