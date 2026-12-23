@@ -1371,9 +1371,9 @@
     <button id="fxModeBtn" class="fx-toggle-btn on" onclick="toggleFxMode()" title="Bật/tắt hiệu ứng bùng nổ">💥 FX: BÙNG NỔ</button>
     <button id="sfxModeBtn" class="fx-toggle-btn on" onclick="toggleSfxMode()" title="Bật/tắt âm thanh hiệu ứng">🔊 SFX: BẬT</button>
     <select id="cursorFxSelect" class="quiz-count-select" onchange="setCursorFx(this.value)" title="Đổi hiệu ứng con trỏ chuột Persona">
-      <option value="p5">🎭 Chuột: Persona 5 (Đỏ)</option>
-      <option value="p3">🌙 Chuột: Persona 3 (Xanh)</option>
-      <option value="p4">📺 Chuột: Persona 4 (Vàng)</option>
+      <option value="p5"> Chuột: Đỏ</option>
+      <option value="p3"> Chuột: Xanh</option>
+      <option value="p4"> Chuột: Vàng</option>
       <option value="none">🚫 Chuột: Tắt</option>
     </select>
     <button id="trailToggleBtn" class="fx-toggle-btn on" onclick="togglePersonaTrail()" title="Bật/tắt dải đuôi chuột">✨ Đuôi: BẬT</button>
@@ -6502,7 +6502,7 @@
   });
 
   /* =========================================================
-     INTERACTIVE CURSOR FX (PERSONA) & DYNAMIC BACKGROUND FX ENGINE
+     INTERACTIVE CURSOR FX & DYNAMIC BACKGROUND FX ENGINE
      ========================================================= */
   let currentCursorFx = localStorage.getItem('eos_cursor_fx') || 'p5';
   if (!['p5', 'p3', 'p4', 'none'].includes(currentCursorFx)) currentCursorFx = 'p5';
@@ -6829,7 +6829,7 @@
 <script>
 /**
  * persona-mouse-fx.js
- * Module hiệu ứng trỏ chuột, dải đuôi tự tan (~250ms), click FX và hover FX chuẩn Persona (P3R / P4G / P5R)
+ * Module hiệu ứng trỏ chuột, dải đuôi tự tan (~250ms), click FX và hover FX 
  * Dùng chung cho cả phần Bài giảng (index) và phần Quiz.
  */
 
@@ -6872,7 +6872,7 @@
       display: block;
     }
 
-    /* --- TRỎ CHUỘT PERSONA 3 RELOAD --- */
+    /* --- TRỎ CHUỘT XANH --- */
     [data-persona-theme="p3"] #personaCustomCursor {
       width: 24px;
       height: 24px;
@@ -6893,7 +6893,7 @@
       border-color: #ffffff;
     }
 
-    /* --- TRỎ CHUỘT PERSONA 4 GOLDEN --- */
+    /* --- TRỎ CHUỘT VÀNG --- */
     [data-persona-theme="p4"] #personaCustomCursor {
       width: 0;
       height: 0;
@@ -6908,7 +6908,7 @@
       border-bottom-color: #ff2a85;
     }
 
-    /* --- TRỎ CHUỘT PERSONA 5 ROYAL --- */
+    /* --- TRỎ CHUỘT ĐỎ --- */
     [data-persona-theme="p5"] #personaCustomCursor {
       width: 26px;
       height: 26px;
