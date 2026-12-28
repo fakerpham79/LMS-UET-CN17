@@ -1352,6 +1352,20 @@
       color: var(--text-muted);
       border-color: var(--border);
     }
+  
+    /* Notebook cells: editable Python examples inside each lesson */
+    .notebook-cell { margin: 16px 0 20px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow); }
+    .notebook-cell-head { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 12px; background:var(--surface-alt); border-bottom:1px solid var(--border); font-size:.78rem; font-weight:700; color:var(--text-muted); }
+    .notebook-cell-actions { display:flex; gap:7px; flex-wrap:wrap; }
+    .notebook-cell button { padding:5px 10px; font-size:.78rem; }
+    .notebook-run { background:var(--primary)!important; color:white!important; border-color:var(--primary)!important; }
+    .notebook-code { display:block; width:100%; min-height:90px; resize:vertical; border:0; border-bottom:1px solid var(--border); border-radius:0; padding:14px 16px; background:var(--surface); color:var(--text); font: .88rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; tab-size:4; outline-offset:-2px; white-space:pre; overflow:auto; }
+    .notebook-output { display:none; margin:0; padding:12px 16px; min-height:34px; max-height:360px; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; background:var(--surface-alt); color:var(--text); font: .84rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+    .notebook-output.has-output { display:block; }
+    .notebook-output.error { color:var(--danger); }
+    .notebook-note { padding:7px 12px; font-size:.75rem; color:var(--text-muted); border-top:1px solid var(--border); }
+    @media (max-width:640px) { .notebook-code { font-size:.8rem; padding:11px; } .notebook-cell-head { align-items:flex-start; } }
+
   </style>
 </head>
 <body>
@@ -2864,7 +2878,78 @@
     // Step 5: Restore protected math expressions verbatim
     html = html.replace(/@@EOSMATH_(\d+)@@/g, (_, idx) => mathTokens[Number(idx)]);
 
-    return html;
+    return enhanceNotebookHtml(html);
+  }
+
+  // Convert Python fenced blocks into editable, runnable notebook cells.
+  // Execution is local to the learner's browser via Pyodide; no code is uploaded.
+  function enhanceNotebookHtml(html) {
+    const template = document.createElement('template');
+    template.innerHTML = html;
+    template.content.querySelectorAll('pre > code').forEach((code) => {
+      const language = (code.className.match(/language-([\\w+-]+)/i) || [,''])[1].toLowerCase();
+      if (!['python', 'py'].includes(language)) return;
+      const original = code.textContent || '';
+      const cell = document.createElement('section');
+      cell.className = 'notebook-cell';
+      const head = document.createElement('div');
+      head.className = 'notebook-cell-head';
+      const label = document.createElement('span');
+      label.textContent = 'PYTHON · CODE CELL';
+      const actions = document.createElement('div');
+      actions.className = 'notebook-cell-actions';
+      const run = document.createElement('button');
+      run.type = 'button'; run.className = 'notebook-run'; run.textContent = '▶ Chạy ô';
+      const reset = document.createElement('button');
+      reset.type = 'button'; reset.textContent = 'Đặt lại';
+      actions.append(run, reset); head.append(label, actions);
+      const editor = document.createElement('textarea');
+      editor.className = 'notebook-code'; editor.spellcheck = false;
+      editor.setAttribute('aria-label', 'Python code cell'); editor.value = original;
+      const output = document.createElement('pre');
+      output.className = 'notebook-output'; output.setAttribute('aria-live', 'polite');
+      const note = document.createElement('div');
+      note.className = 'notebook-note';
+      note.textContent = 'Shift + Enter để chạy · Mã chạy trong trình duyệt, không gửi lên máy chủ.';
+      cell.append(head, editor, output, note);
+      const pre = code.parentElement;
+      pre.replaceWith(cell);
+      reset.addEventListener('click', () => { editor.value = original; output.textContent = ''; output.className = 'notebook-output'; });
+      run.addEventListener('click', async () => {
+        run.disabled = true; run.textContent = 'Đang chạy…';
+        output.className = 'notebook-output has-output'; output.textContent = '';
+        try {
+          const runtime = await getNotebookPython();
+          const result = await runtime.runPythonAsync(editor.value);
+          if (result !== undefined && result !== null) output.textContent = String(result);
+          if (!output.textContent) output.textContent = 'Ô đã chạy xong.';
+        } catch (error) {
+          output.className = 'notebook-output has-output error';
+          output.textContent = error && error.message ? error.message : String(error);
+        } finally { run.disabled = false; run.textContent = '▶ Chạy ô'; }
+      });
+      editor.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' && event.shiftKey) { event.preventDefault(); run.click(); }
+        if (event.key === 'Tab') { event.preventDefault(); const a=editor.selectionStart,b=editor.selectionEnd; editor.setRangeText('    ',a,b,'end'); }
+      });
+    });
+    return template.innerHTML;
+  }
+
+  let notebookPythonPromise = null;
+  async function getNotebookPython() {
+    if (!notebookPythonPromise) {
+      notebookPythonPromise = new Promise((resolve, reject) => {
+        if (window.loadPyodide) { resolve(window.loadPyodide({ indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/' })); return; }
+        const script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js';
+        script.onload = () => resolve(window.loadPyodide({ indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.27.7/full/' }));
+        script.onerror = () => reject(new Error('Không tải được Python runtime. Kiểm tra kết nối mạng rồi thử lại.'));
+        document.head.appendChild(script);
+      }).then(value => value);
+      notebookPythonPromise = notebookPythonPromise.then(async runtime => await runtime);
+    }
+    return notebookPythonPromise;
   }
 
   function renderKaTeX(targetElement) {
