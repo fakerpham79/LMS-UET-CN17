@@ -2939,8 +2939,11 @@
       output.className = 'notebook-output has-output'; output.textContent = '';
       try {
         const runtime = await getNotebookPython();
+        runtime.setStdout({ batched: (message) => { output.textContent += message + '\\n'; } });
+        runtime.setStderr({ batched: (message) => { output.textContent += message + '\\n'; } });
         const result = await runtime.runPythonAsync(editor.value);
-        output.textContent = result === undefined || result === null ? 'Ô đã chạy xong.' : String(result);
+        if (result !== undefined && result !== null) output.textContent += String(result);
+        if (!output.textContent.trim()) output.textContent = 'Ô đã chạy xong.';
       } catch (error) {
         output.className = 'notebook-output has-output error';
         output.textContent = error && error.message ? error.message : String(error);
