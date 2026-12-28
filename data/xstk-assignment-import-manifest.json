@@ -9,7 +9,7 @@
       "week": 1,
       "title": "Problem Set 01",
       "problemPath": "xstk/problem_set_01.pdf",
-      "answerPath": "xstk/PS01_LoiGiai.pdf",
+      "answerPath": "xstk/PS01_LoiGiai_CauHoiVaDuLieu.pdf",
       "timeLimitMinutes": 40,
       "published": false
     },
@@ -17,7 +17,7 @@
       "week": 2,
       "title": "Problem Set 02",
       "problemPath": "xstk/problem_set_02.pdf",
-      "answerPath": "xstk/PS02_LoiGiai.pdf",
+      "answerPath": "xstk/PS02_LoiGiai_TomTatDuLieu.pdf",
       "timeLimitMinutes": 40,
       "published": false
     },
@@ -25,7 +25,7 @@
       "week": 3,
       "title": "Problem Set 03",
       "problemPath": "xstk/problem_set_03.pdf",
-      "answerPath": "xstk/PS03_LoiGiai.pdf",
+      "answerPath": "xstk/PS03_LoiGiai_DoHoaDieuKienHoa.pdf",
       "timeLimitMinutes": 40,
       "published": false
     },
@@ -33,7 +33,7 @@
       "week": 4,
       "title": "Problem Set 04",
       "problemPath": "xstk/problem_set_04.pdf",
-      "answerPath": "xstk/PS04_LoiGiai.pdf",
+      "answerPath": "xstk/PS04_LoiGiai_TuongQuanHoiQuy.pdf",
       "timeLimitMinutes": 40,
       "published": false
     },
@@ -41,7 +41,7 @@
       "week": 5,
       "title": "Problem Set 05",
       "problemPath": "xstk/problem_set_05.pdf",
-      "answerPath": "xstk/PS05_LoiGiai.pdf",
+      "answerPath": "xstk/PS05_LoiGiai_XacSuat.pdf",
       "timeLimitMinutes": 40,
       "published": false
     },
@@ -49,7 +49,7 @@
       "week": 6,
       "title": "Problem Set 06",
       "problemPath": "xstk/problem_set_06.pdf",
-      "answerPath": "xstk/PS06_LoiGiai.pdf",
+      "answerPath": "xstk/PS06_LoiGiai_PhanPhoiVaBienNgauNhien.pdf",
       "timeLimitMinutes": 40,
       "published": false
     },
@@ -57,7 +57,7 @@
       "week": 7,
       "title": "Problem Set 07",
       "problemPath": "xstk/problem_set_07.pdf",
-      "answerPath": "xstk/PS07_LoiGiai.pdf",
+      "answerPath": "xstk/PS07_LoiGiai_KyVongPhuongSaiXapXiChuan.pdf",
       "timeLimitMinutes": 40,
       "published": false
     },
@@ -65,7 +65,7 @@
       "week": 9,
       "title": "Problem Set 09",
       "problemPath": "xstk/problem_set_09.pdf",
-      "answerPath": "xstk/PS09_LoiGiai.pdf",
+      "answerPath": "xstk/PS09_LoiGiai_UocLuongThamSo.pdf",
       "timeLimitMinutes": 40,
       "published": false
     },
@@ -73,7 +73,7 @@
       "week": 10,
       "title": "Problem Set 10",
       "problemPath": "xstk/problem_set_10.pdf",
-      "answerPath": "xstk/PS10_LoiGiai.pdf",
+      "answerPath": "xstk/PS10_LoiGiai_BootstrapVaKiemDinh.pdf",
       "timeLimitMinutes": 40,
       "published": false
     },
@@ -81,7 +81,7 @@
       "week": 11,
       "title": "Problem Set 11",
       "problemPath": "xstk/problem_set_11.pdf",
-      "answerPath": "xstk/PS11_LoiGiai.pdf",
+      "answerPath": "xstk/PS11_LoiGiai_KiemDinhGiaThuyet.pdf",
       "timeLimitMinutes": 40,
       "published": false
     },
@@ -89,7 +89,7 @@
       "week": 12,
       "title": "Problem Set 12",
       "problemPath": "xstk/problem_set_12.pdf",
-      "answerPath": "xstk/PS12_LoiGiai.pdf",
+      "answerPath": "xstk/PS12_LoiGiai_QuanHeNhanQua.pdf",
       "timeLimitMinutes": 40,
       "published": false
     },
@@ -97,7 +97,7 @@
       "week": 13,
       "title": "Problem Set 13",
       "problemPath": "xstk/problem_set_13.pdf",
-      "answerPath": "xstk/PS13_LoiGiai.pdf",
+      "answerPath": "xstk/PS13_LoiGiai_ThietKeThiNghiem.pdf",
       "timeLimitMinutes": 40,
       "published": false
     },
@@ -105,7 +105,7 @@
       "week": 14,
       "title": "Problem Set 14",
       "problemPath": "xstk/problem_set_14.pdf",
-      "answerPath": "xstk/PS14_LoiGiai.pdf",
+      "answerPath": "xstk/PS14_LoiGiai_DanhGiaCaiThienDuDoan.pdf",
       "timeLimitMinutes": 40,
       "published": false
     },
@@ -113,7 +113,7 @@
       "week": 15,
       "title": "Problem Set 15",
       "problemPath": "xstk/problem_set_15.pdf",
-      "answerPath": "xstk/PS15_LoiGiai.pdf",
+      "answerPath": "xstk/PS15_LoiGiai_DuDoanQuaKhopPhanLoai.pdf",
       "timeLimitMinutes": 40,
       "published": false
     }
