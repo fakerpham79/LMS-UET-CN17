@@ -2879,7 +2879,13 @@
     // Step 5: Restore protected math expressions verbatim
     html = html.replace(/@@EOSMATH_(\d+)@@/g, (_, idx) => mathTokens[Number(idx)]);
 
-    return enhanceNotebookHtml(html);
+    return html;
+  }
+
+  // Opt-in renderer reserved for assignment/problem content only.
+  // Keep the regular lesson, formula-summary and quiz renderers unchanged.
+  function renderAssignmentMarkdown(mdText) {
+    return enhanceNotebookHtml(renderMarkdownSafe(mdText));
   }
 
   // Convert Python fenced blocks into editable, runnable notebook cells.
