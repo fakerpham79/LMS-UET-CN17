@@ -2349,6 +2349,7 @@
      ========================================================= */
   async function init() {
     restoreSavedTheme();
+    setupNotebookEvents();
     setupDragAndDrop();
 
     const savedState = localStorage.getItem(STORAGE_KEY);
@@ -2899,41 +2900,65 @@
       const actions = document.createElement('div');
       actions.className = 'notebook-cell-actions';
       const run = document.createElement('button');
-      run.type = 'button'; run.className = 'notebook-run'; run.textContent = '▶ Chạy ô';
+      run.type = 'button'; run.className = 'notebook-run'; run.dataset.notebookAction = 'run'; run.textContent = '▶ Chạy ô';
       const reset = document.createElement('button');
-      reset.type = 'button'; reset.textContent = 'Đặt lại';
+      reset.type = 'button'; reset.dataset.notebookAction = 'reset'; reset.textContent = 'Đặt lại';
       actions.append(run, reset); head.append(label, actions);
       const editor = document.createElement('textarea');
       editor.className = 'notebook-code'; editor.spellcheck = false;
       editor.setAttribute('aria-label', 'Python code cell'); editor.value = original;
+      editor.dataset.originalCode = original;
       const output = document.createElement('pre');
       output.className = 'notebook-output'; output.setAttribute('aria-live', 'polite');
       const note = document.createElement('div');
       note.className = 'notebook-note';
       note.textContent = 'Shift + Enter để chạy · Mã chạy trong trình duyệt, không gửi lên máy chủ.';
       cell.append(head, editor, output, note);
-      const pre = code.parentElement;
-      pre.replaceWith(cell);
-      reset.addEventListener('click', () => { editor.value = original; output.textContent = ''; output.className = 'notebook-output'; });
-      run.addEventListener('click', async () => {
-        run.disabled = true; run.textContent = 'Đang chạy…';
-        output.className = 'notebook-output has-output'; output.textContent = '';
-        try {
-          const runtime = await getNotebookPython();
-          const result = await runtime.runPythonAsync(editor.value);
-          if (result !== undefined && result !== null) output.textContent = String(result);
-          if (!output.textContent) output.textContent = 'Ô đã chạy xong.';
-        } catch (error) {
-          output.className = 'notebook-output has-output error';
-          output.textContent = error && error.message ? error.message : String(error);
-        } finally { run.disabled = false; run.textContent = '▶ Chạy ô'; }
-      });
-      editor.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter' && event.shiftKey) { event.preventDefault(); run.click(); }
-        if (event.key === 'Tab') { event.preventDefault(); const a=editor.selectionStart,b=editor.selectionEnd; editor.setRangeText('    ',a,b,'end'); }
-      });
+      code.parentElement.replaceWith(cell);
     });
     return template.innerHTML;
+  }
+
+  function setupNotebookEvents() {
+    if (document.documentElement.dataset.notebookEventsReady) return;
+    document.documentElement.dataset.notebookEventsReady = '1';
+    document.addEventListener('click', async (event) => {
+      const button = event.target.closest('[data-notebook-action]');
+      if (!button) return;
+      const cell = button.closest('.notebook-cell');
+      const editor = cell && cell.querySelector('.notebook-code');
+      const output = cell && cell.querySelector('.notebook-output');
+      if (!editor || !output) return;
+      if (button.dataset.notebookAction === 'reset') {
+        editor.value = editor.dataset.originalCode || '';
+        output.textContent = ''; output.className = 'notebook-output';
+        return;
+      }
+      if (button.dataset.notebookAction !== 'run') return;
+      button.disabled = true; button.textContent = 'Đang chạy…';
+      output.className = 'notebook-output has-output'; output.textContent = '';
+      try {
+        const runtime = await getNotebookPython();
+        const result = await runtime.runPythonAsync(editor.value);
+        output.textContent = result === undefined || result === null ? 'Ô đã chạy xong.' : String(result);
+      } catch (error) {
+        output.className = 'notebook-output has-output error';
+        output.textContent = error && error.message ? error.message : String(error);
+      } finally { button.disabled = false; button.textContent = '▶ Chạy ô'; }
+    });
+    document.addEventListener('keydown', (event) => {
+      const editor = event.target.closest && event.target.closest('.notebook-code');
+      if (!editor) return;
+      if (event.key === 'Enter' && event.shiftKey) {
+        event.preventDefault();
+        const button = editor.closest('.notebook-cell').querySelector('[data-notebook-action="run"]');
+        if (button) button.click();
+      } else if (event.key === 'Tab') {
+        event.preventDefault();
+        const start = editor.selectionStart, end = editor.selectionEnd;
+        editor.setRangeText('    ', start, end, 'end');
+      }
+    });
   }
 
   let notebookPythonPromise = null;
