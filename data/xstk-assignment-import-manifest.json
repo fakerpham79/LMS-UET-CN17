@@ -1,0 +1,121 @@
+{
+  "subject": "xstk",
+  "course": "UET.MAT1052",
+  "sourceArchive": "xstk(1).zip",
+  "timeLimitMinutes": 40,
+  "note": "14 matched problem/solution pairs. Week 08 is absent. Upload solution PDFs only to private assignment-answers storage; never commit them to this repository.",
+  "assignments": [
+    {
+      "week": 1,
+      "title": "Problem Set 01",
+      "problemPath": "xstk/problem_set_01.pdf",
+      "answerPath": "xstk/PS01_LoiGiai.pdf",
+      "timeLimitMinutes": 40,
+      "published": false
+    },
+    {
+      "week": 2,
+      "title": "Problem Set 02",
+      "problemPath": "xstk/problem_set_02.pdf",
+      "answerPath": "xstk/PS02_LoiGiai.pdf",
+      "timeLimitMinutes": 40,
+      "published": false
+    },
+    {
+      "week": 3,
+      "title": "Problem Set 03",
+      "problemPath": "xstk/problem_set_03.pdf",
+      "answerPath": "xstk/PS03_LoiGiai.pdf",
+      "timeLimitMinutes": 40,
+      "published": false
+    },
+    {
+      "week": 4,
+      "title": "Problem Set 04",
+      "problemPath": "xstk/problem_set_04.pdf",
+      "answerPath": "xstk/PS04_LoiGiai.pdf",
+      "timeLimitMinutes": 40,
+      "published": false
+    },
+    {
+      "week": 5,
+      "title": "Problem Set 05",
+      "problemPath": "xstk/problem_set_05.pdf",
+      "answerPath": "xstk/PS05_LoiGiai.pdf",
+      "timeLimitMinutes": 40,
+      "published": false
+    },
+    {
+      "week": 6,
+      "title": "Problem Set 06",
+      "problemPath": "xstk/problem_set_06.pdf",
+      "answerPath": "xstk/PS06_LoiGiai.pdf",
+      "timeLimitMinutes": 40,
+      "published": false
+    },
+    {
+      "week": 7,
+      "title": "Problem Set 07",
+      "problemPath": "xstk/problem_set_07.pdf",
+      "answerPath": "xstk/PS07_LoiGiai.pdf",
+      "timeLimitMinutes": 40,
+      "published": false
+    },
+    {
+      "week": 9,
+      "title": "Problem Set 09",
+      "problemPath": "xstk/problem_set_09.pdf",
+      "answerPath": "xstk/PS09_LoiGiai.pdf",
+      "timeLimitMinutes": 40,
+      "published": false
+    },
+    {
+      "week": 10,
+      "title": "Problem Set 10",
+      "problemPath": "xstk/problem_set_10.pdf",
+      "answerPath": "xstk/PS10_LoiGiai.pdf",
+      "timeLimitMinutes": 40,
+      "published": false
+    },
+    {
+      "week": 11,
+      "title": "Problem Set 11",
+      "problemPath": "xstk/problem_set_11.pdf",
+      "answerPath": "xstk/PS11_LoiGiai.pdf",
+      "timeLimitMinutes": 40,
+      "published": false
+    },
+    {
+      "week": 12,
+      "title": "Problem Set 12",
+      "problemPath": "xstk/problem_set_12.pdf",
+      "answerPath": "xstk/PS12_LoiGiai.pdf",
+      "timeLimitMinutes": 40,
+      "published": false
+    },
+    {
+      "week": 13,
+      "title": "Problem Set 13",
+      "problemPath": "xstk/problem_set_13.pdf",
+      "answerPath": "xstk/PS13_LoiGiai.pdf",
+      "timeLimitMinutes": 40,
+      "published": false
+    },
+    {
+      "week": 14,
+      "title": "Problem Set 14",
+      "problemPath": "xstk/problem_set_14.pdf",
+      "answerPath": "xstk/PS14_LoiGiai.pdf",
+      "timeLimitMinutes": 40,
+      "published": false
+    },
+    {
+      "week": 15,
+      "title": "Problem Set 15",
+      "problemPath": "xstk/problem_set_15.pdf",
+      "answerPath": "xstk/PS15_LoiGiai.pdf",
+      "timeLimitMinutes": 40,
+      "published": false
+    }
+  ]
+}
